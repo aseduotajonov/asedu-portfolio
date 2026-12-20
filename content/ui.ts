@@ -1,0 +1,17 @@
+export const ui: Record<string, string> = {
+  openBook: "Open the blueprint book",
+  backToQuick: "Quick view",
+  liveSite: "Live site",
+  statusLive: "Live",
+  statusDone: "Finished",
+  statusWip: "In progress",
+  launched: "Launched about a week ago",
+  cv: "CV",
+  printCv: "Save as PDF",
+  contact: "Contact",
+  about: "About me",
+  howIWork: "How I work",
+  notFoundTitle: "This page is not in the book.",
+  notFoundHome: "Back to the start",
+  explode: "Take it apart",
+};

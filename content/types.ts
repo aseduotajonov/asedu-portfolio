@@ -1,0 +1,35 @@
+export type Status = "live" | "done" | "wip";
+
+/** One labelled block of a project's blueprint drawing. */
+export interface Part {
+  id: string;
+  label: string;
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  status: Status;
+  url?: string;
+  repoUrl?: string;
+  problem: string;
+  built: string;
+  stack: string[];
+  parts: Part[];
+  screens: string[];
+  date: string;
+}
+
+export interface Profile {
+  name: string;
+  nick: string;
+  role: string;
+  email: string;
+  telegram: string;
+  github: string;
+  about: string;
+  teaching: string;
+  howIWork: string;
+  services: string[];
+  cvNote: string;
+}
