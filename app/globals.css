@@ -166,3 +166,87 @@ body {
     margin-block: 0;
   }
 }
+
+/* Blueprint drawing */
+.blueprint-part {
+  cursor: pointer;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.blueprint-part:focus-visible {
+  outline: none;
+}
+.blueprint-part:focus-visible .part-box {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.part-box {
+  fill: color-mix(in srgb, var(--paper) 80%, var(--ink));
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.part-box.is-open {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--paper));
+}
+.leader {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.balloon {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.balloon-text,
+.callout-num {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 600;
+}
+.balloon-text {
+  fill: var(--ink);
+  font-size: 15px;
+}
+.callout-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* Rubber stamp in a page corner */
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.4rem 0.9rem;
+  border: 2.5px double var(--stamp);
+  color: var(--stamp);
+  transform: rotate(-4deg);
+  font-family: var(--font-barlow-condensed), sans-serif;
+  line-height: 1.1;
+}
+.stamp-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.stamp-status {
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-block: 1px solid currentColor;
+  padding-inline: 0.4rem;
+}
+.stamp-date {
+  font-size: 0.85rem;
+}
+[data-motion="none"] .blueprint-part {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-part {
+    transition: none;
+  }
+}

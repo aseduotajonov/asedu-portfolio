@@ -1,12 +1,11 @@
 import type { Project, Status } from "@/content/types";
 import { ui } from "@/content/ui";
-
-const statusText: Record<Status, string> = { live: ui.statusLive, done: ui.statusDone, wip: ui.statusWip };
+import { statusLabel } from "@/lib/status";
 
 export function StatusMark({ status }: { status: Status }) {
   return (
     <span data-testid="status" data-status={status} className="status-mark">
-      {statusText[status]}
+      {statusLabel(status)}
     </span>
   );
 }

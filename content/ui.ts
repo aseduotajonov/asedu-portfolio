@@ -14,6 +14,8 @@ export const ui: Record<string, string> = {
   notFoundTitle: "This page is not in the book.",
   notFoundHome: "Back to the start",
   explode: "Take it apart",
+  part: "Part",
+  drawingOf: "Drawing of",
   projects: "Projects",
   problem: "Problem",
   built: "What I built",
