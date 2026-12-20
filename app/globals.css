@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/* Drafting palette. Light = drafting paper, dark = blueprint. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #eef3f8;
+  --ink: #163457;
+  --grid: #bcd0e3;
+  --accent: #1f5fd1;
+  --stamp: #b4362c;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+:root[data-theme="dark"] {
+  --paper: #0f2a47;
+  --ink: #e6eef8;
+  --grid: #24476d;
+  --accent: #8cb8ff;
+  --stamp: #ff8a7a;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --paper: #0f2a47;
+    --ink: #e6eef8;
+    --grid: #24476d;
+    --accent: #8cb8ff;
+    --stamp: #ff8a7a;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-grid: var(--grid);
+  --color-accent: var(--accent);
+  --color-stamp: var(--stamp);
+  --font-display: var(--font-barlow-condensed);
+  --font-sans: var(--font-barlow);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  /* Still drafting grid: 8px minor, 40px major. No motion. */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--grid) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 45%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  color: var(--ink);
+  font-family: var(--font-barlow), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The page sits on a drawing sheet with a double frame line. */
+.sheet {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 1.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+  margin-block: 1.5rem;
+}
+
+.section-title {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.ink-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ink-link:hover {
+  color: var(--accent);
+}
+
+.drafting-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.6rem 1.1rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  line-height: 1.15;
+}
+.drafting-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Engineering title block, the one loud element on the page. */
+.title-block {
+  border-collapse: collapse;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  min-width: 15rem;
+}
+.title-block th,
+.title-block td {
+  border: 1px solid var(--ink);
+  padding: 0.35rem 0.75rem;
+  text-align: left;
+}
+.title-block th {
+  font-weight: 500;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.title-block td {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.project-row {
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.project-row:last-child {
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.status-mark {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 1.5px solid currentColor;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.status-mark[data-status="live"] {
+  color: var(--accent);
+}
+.status-mark[data-status="wip"] {
+  color: var(--stamp);
+  border-style: dashed;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.25rem;
+}
+
+/* On phones the sheet fills the screen: drop the outer frame line. */
+@media (max-width: 639px) {
+  .sheet {
+    outline: none;
+    border-inline: none;
+    margin-block: 0;
+  }
 }

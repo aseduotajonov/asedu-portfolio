@@ -1,0 +1,44 @@
+import type { Project, Status } from "@/content/types";
+import { ui } from "@/content/ui";
+
+const statusText: Record<Status, string> = { live: ui.statusLive, done: ui.statusDone, wip: ui.statusWip };
+
+export function StatusMark({ status }: { status: Status }) {
+  return (
+    <span data-testid="status" data-status={status} className="status-mark">
+      {statusText[status]}
+    </span>
+  );
+}
+
+export default function ProjectCard({ project }: { project: Project }) {
+  const link = project.url ?? project.repoUrl;
+  return (
+    <article className="project-row grid gap-x-10 gap-y-4 py-8 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
+      <header className="flex flex-col items-start gap-3">
+        <h3 className="font-display text-3xl font-semibold leading-none tracking-tight">{project.name}</h3>
+        <StatusMark status={project.status} />
+        {project.slug === "prepnova" && <p className="text-sm opacity-75">{ui.launched}</p>}
+        {link && (
+          <a href={link} className="ink-link text-sm" target="_blank" rel="noreferrer">
+            {project.url ? ui.liveSite : ui.screenshots}
+          </a>
+        )}
+      </header>
+      <div className="flex max-w-prose flex-col gap-3">
+        <p>
+          <span className="field-label">{ui.problem}. </span>
+          {project.problem}
+        </p>
+        <p>
+          <span className="field-label">{ui.built}. </span>
+          {project.built}
+        </p>
+        <p className="text-sm opacity-80">
+          <span className="field-label">{ui.stack}: </span>
+          {project.stack.join(", ")}
+        </p>
+      </div>
+    </article>
+  );
+}
