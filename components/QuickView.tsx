@@ -4,6 +4,7 @@ import { profile } from "@/content/profile";
 import { ui } from "@/content/ui";
 import ProjectCard from "./ProjectCard";
 import ThemeToggle from "./ThemeToggle";
+import TitleBlock from "./TitleBlock";
 
 export default function QuickView() {
   const live = projects.filter((p) => p.status === "live");
@@ -30,13 +31,7 @@ export default function QuickView() {
             ))}
           </div>
         </div>
-        <table className="title-block text-sm" aria-label={ui.sheetTitle}>
-          <tbody>
-            <tr><th scope="row">{ui.sheetDrawnBy}</th><td>{profile.nick}</td></tr>
-            <tr><th scope="row">{ui.sheetTitle}</th><td>{ui.sheetTitleValue}</td></tr>
-            <tr><th scope="row">{ui.sheetDate}</th><td>{ui.sheetDateValue}</td></tr>
-          </tbody>
-        </table>
+        <TitleBlock />
       </section>
 
       <section className="mt-20" aria-labelledby="projects-title">

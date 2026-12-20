@@ -250,3 +250,15 @@ body {
     transition: none;
   }
 }
+
+/* Balloons and leader lines appear only once the drawing is taken apart. */
+.blueprint .leader,
+.blueprint .balloon,
+.blueprint .balloon-text {
+  transition: opacity 300ms ease;
+}
+.blueprint svg[data-exploded="false"] .leader,
+.blueprint svg[data-exploded="false"] .balloon,
+.blueprint svg[data-exploded="false"] .balloon-text {
+  opacity: 0;
+}

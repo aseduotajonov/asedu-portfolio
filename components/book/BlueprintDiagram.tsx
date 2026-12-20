@@ -34,7 +34,7 @@ export default function BlueprintDiagram({ project }: { project: Project }) {
 
   return (
     <figure className="blueprint flex flex-col gap-4">
-      <svg viewBox={`0 0 ${W} ${height}`} className="w-full" role="group" aria-label={`${ui.drawingOf} ${project.name}`}>
+      <svg viewBox={`0 0 ${W} ${height}`} className="w-full" data-exploded={exploded} role="group" aria-label={`${ui.drawingOf} ${project.name}`}>
         {project.parts.map((part, i) => {
           const y = blockY(i, exploded);
           const isOpen = open.has(part.id);
