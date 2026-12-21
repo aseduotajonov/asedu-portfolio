@@ -27,6 +27,16 @@ describe.each<Lang>(['en', 'uz'])('CV PDF (%s)', (lang) => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
+  test('matches the current CV copy (PDF is not stale)', async () => {
+    const flat = (await readPdf(lang)).text.replace(/\s+/g, ' ');
+    const cv = buildCv(lang);
+    expect(flat).toContain(cv.summary);
+    for (const p of cv.projects) {
+      expect(flat).toContain(p.line);
+      for (const b of p.bullets) expect(flat).toContain(b);
+    }
+  });
+
   test('has no placeholder text', async () => {
     expect((await readPdf(lang)).text).not.toMatch(/TODO/);
   });

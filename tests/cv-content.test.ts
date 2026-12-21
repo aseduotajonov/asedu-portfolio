@@ -62,6 +62,10 @@ describe.each(langs)('buildCv(%s)', (lang) => {
     expect(cv.experience).toHaveLength(1);
   });
 
+  test('uses no relative dates that go stale in a PDF', () => {
+    expect(all(lang)).not.toMatch(/a week ago|bir hafta oldin|yesterday|kecha|last week/i);
+  });
+
   test('keeps confirmed numbers', () => {
     expect(cv.projects[0].line).toMatch(/~15/);
     expect(cv.projects[0].line).toMatch(/1100\+/);
