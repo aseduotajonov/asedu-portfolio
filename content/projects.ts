@@ -26,7 +26,7 @@ export const projects: Project[] = [
       { id: "auth", label: "Sign-in: Google via NextAuth" },
       { id: "bot", label: "Telegram bot and email (Resend)" },
     ],
-    screens: [],
+    screens: ["/screens/prepnova/home.png"],
     date: "2026-12",
     launched: "December 2026",
   },
@@ -37,9 +37,9 @@ export const projects: Project[] = [
     url: "https://shaxmat-nine-kappa.vercel.app",
     problem: "Chess players forget opening lines a week after learning them.",
     built:
-      "An opening trainer with 33 openings and 1200+ lines, spaced repetition (SM-2), 1281 puzzles from Lichess, lessons and 11 languages. Premium is requested through a Telegram bot and is free for everyone while the app is new.",
+      "An opening trainer with 33 openings and over 3,000 lines, spaced repetition (SM-2), 1281 puzzles from Lichess, lessons and 11 languages. Premium is requested through a Telegram bot and is free for everyone while the app is new.",
     highlights: [
-      "33 openings and over 1200 lines to learn, each drilled on a spaced-repetition schedule (SM-2) so it comes back just before you would forget it.",
+      "33 openings and over 3,000 lines to learn, each drilled on a spaced-repetition schedule (SM-2) so it comes back just before you would forget it.",
       "1281 puzzles taken from Lichess, plus short lessons.",
       "Available in 11 languages.",
       "Progress syncs between devices after Google sign-in.",
@@ -54,7 +54,7 @@ export const projects: Project[] = [
       { id: "auth", label: "Sign-in: Google" },
       { id: "bot", label: "Telegram bot for Premium" },
     ],
-    screens: [],
+    screens: ["/screens/shaxmat-polvon/home.jpg"],
     date: "2026-12",
   },
   {
@@ -108,7 +108,7 @@ export const projects: Project[] = [
       { id: "desktop", label: "Windows app (Compose Desktop)" },
       { id: "sync", label: "Sync and sign-in: Supabase" },
     ],
-    screens: [],
+    screens: ["/screens/reja/calendar.png"],
     date: "2026-12",
   },
 ];

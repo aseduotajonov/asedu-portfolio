@@ -362,8 +362,9 @@ function Screen({ tex, w, h }: { tex: THREE.Texture; w: number; h: number }) {
 }
 
 /** PrepNova: a monitor showing a practice question. */
-export function Monitor() {
-  const tex = usePainted(prepnovaScreen);
+export function Monitor({ screenshot }: { screenshot?: string }) {
+  const placeholder = usePainted(prepnovaScreen);
+  const tex = useScreenshot(screenshot, placeholder);
   return (
     <group>
       <mesh position={[0, 0.012, 0]} castShadow>
@@ -529,16 +530,17 @@ export function Till({ screenshot }: { screenshot?: string }) {
 }
 
 /** Reja: a phone on a stand showing today's plan. */
-export function Phone() {
-  const tex = usePainted(rejaScreen);
+export function Phone({ screenshot }: { screenshot?: string }) {
+  const placeholder = usePainted(rejaScreen);
+  const tex = useScreenshot(screenshot, placeholder);
   return (
     <group rotation-y={-0.15}>
       <mesh position={[0, 0.03, -0.02]} rotation-x={-0.5} castShadow>
         <boxGeometry args={[0.14, 0.012, 0.12]} />
         <meshStandardMaterial color="#c9d2dc" metalness={0.6} roughness={0.35} />
       </mesh>
-      <mesh position={[0, 0.012, 0.02]} castShadow>
-        <boxGeometry args={[0.16, 0.024, 0.14]} />
+      <mesh position={[0, 0.012, -0.045]} castShadow>
+        <boxGeometry args={[0.16, 0.024, 0.09]} />
         <meshStandardMaterial color="#c9d2dc" metalness={0.6} roughness={0.35} />
       </mesh>
       <group position={[0, 0.18, -0.01]} rotation-x={-0.25}>
@@ -547,7 +549,7 @@ export function Phone() {
           <meshStandardMaterial color="#111821" roughness={0.4} />
         </mesh>
         <group position={[0, 0, 0.0075]}>
-          <Screen tex={tex} w={0.15} h={0.3} />
+          <Screen tex={tex} w={0.15} h={0.28} />
         </group>
       </group>
     </group>

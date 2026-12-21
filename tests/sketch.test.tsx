@@ -18,7 +18,7 @@ test("the screenshot is revealed over the drawing only when the project has one"
   const a = render(<Sketch project={asha} visible />);
   expect(a.container.querySelector("img")).toHaveAttribute("src", asha.screens[0]);
   a.unmount();
-  const b = render(<Sketch project={prep} visible />);
+  const b = render(<Sketch project={{ ...prep, screens: [] }} visible />);
   expect(b.container.querySelector("img")).toBeNull();
 });
 

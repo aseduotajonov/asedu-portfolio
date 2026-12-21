@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import { projects } from "@/content/projects";
 import QuickView from "@/components/QuickView";
 import { ui } from "@/content/ui";
 
@@ -49,10 +50,9 @@ describe("QuickView", () => {
   });
 });
 
-test("shows a screenshot only for projects that have one", () => {
+test("shows each project's first screenshot", () => {
   const { container } = render(<QuickView />);
   const imgs = [...container.querySelectorAll("[data-testid=projects] img")];
-  expect(imgs).toHaveLength(1);
-  expect(imgs[0]).toHaveAttribute("src", "/screens/asha-market/kassa-light.png");
+  expect(imgs.map((i) => i.getAttribute("src"))).toEqual(projects.map((p) => p.screens[0]));
   expect(container.querySelectorAll("[data-testid=projects] [role=img]")).toHaveLength(0);
 });
