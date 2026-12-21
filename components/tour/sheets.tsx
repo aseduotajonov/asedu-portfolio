@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProjectImage from "@/components/ProjectImage";
 import { useEffect, useRef, useState } from "react";
 import Sketch from "@/components/Sketch";
 import Stamp from "@/components/Stamp";
@@ -112,6 +113,13 @@ export function ProjectSheet({ slug }: { slug: string }) {
           ))}
         </ul>
       </div>
+      {p.screens.length > 1 && (
+        <div className="card-shots">
+          {p.screens.slice(1).map((src) => (
+            <ProjectImage key={src} src={src} alt={`${ui.screenshotOf} ${p.name}`} />
+          ))}
+        </div>
+      )}
       <div>
         <h3 className="card-subtitle">{ui.stack}</h3>
         <ul className="chips chips-small">

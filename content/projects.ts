@@ -26,7 +26,7 @@ export const projects: Project[] = [
       { id: "auth", label: "Sign-in: Google via NextAuth" },
       { id: "bot", label: "Telegram bot and email (Resend)" },
     ],
-    screens: ["/screens/prepnova/home.png"],
+    screens: ["/screens/prepnova/home.png", "/screens/prepnova/features.png"],
     date: "2026-12",
     launched: "December 2026",
   },
@@ -54,7 +54,7 @@ export const projects: Project[] = [
       { id: "auth", label: "Sign-in: Google" },
       { id: "bot", label: "Telegram bot for Premium" },
     ],
-    screens: ["/screens/shaxmat-polvon/home.jpg"],
+    screens: ["/screens/shaxmat-polvon/home.jpg", "/screens/shaxmat-polvon/tree.png"],
     date: "2026-12",
   },
   {

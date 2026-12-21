@@ -982,3 +982,6 @@ body {
   html, body { background: #fff !important; color: #000 !important; }
   .cv-page a { color: inherit; text-decoration: none; }
 }
+
+.card-shots { display: grid; gap: 0.6rem; }
+.card-shots .project-image { width: 100%; height: auto; border: 1px solid currentColor; border-radius: 4px; }
