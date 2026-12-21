@@ -49,7 +49,12 @@ test("profile contact details", () => {
 });
 
 test("every ui string is filled", () => {
-  const keys = ["openBook", "backToQuick", "liveSite", "statusLive", "statusDone", "statusWip", "launched",
-    "cv", "printCv", "contact", "about", "howIWork", "notFoundTitle", "notFoundHome", "explode"];
-  for (const k of keys) expect(ui[k]?.trim(), k).toBeTruthy();
+  const keys = ["openBook", "backToQuick", "liveSite", "statusLive", "statusDone", "statusWip", "launchedLabel",
+    "cv", "printCv", "contact", "about", "howIWork", "notFoundTitle", "notFoundHome", "openTheBook", "contents"];
+  for (const k of keys) expect((ui as Record<string, string>)[k]?.trim(), k).toBeTruthy();
+});
+
+test("launch dates are absolute, never relative", () => {
+  expect(projects[0].launched).toBe("December 2026");
+  expect(JSON.stringify({ projects, ui })).not.toMatch(/ago|last week|this week/i);
 });

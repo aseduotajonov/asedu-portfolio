@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 
 test("sitemap lists exactly the home, book and CV pages", () => {
   const paths = sitemap().map((e) => new URL(e.url).pathname);
-  expect(paths).toEqual(["/", "/book", "/cv"]);
+  expect(paths).toEqual(["/", "/quick", "/cv"]);
   for (const e of sitemap()) expect(e.url.startsWith(SITE_URL)).toBe(true);
 });
 

@@ -167,53 +167,19 @@ body {
   }
 }
 
-/* Blueprint drawing */
-.blueprint-part {
-  cursor: pointer;
-  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.blueprint-part:focus-visible {
-  outline: none;
-}
-.blueprint-part:focus-visible .part-box {
-  stroke: var(--accent);
-  stroke-width: 3;
-}
-.part-box {
-  fill: color-mix(in srgb, var(--paper) 80%, var(--ink));
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.part-box.is-open {
-  fill: color-mix(in srgb, var(--accent) 22%, var(--paper));
-}
-.leader {
-  stroke: var(--ink);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-.balloon {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
 .balloon-text,
 .callout-num {
   font-family: var(--font-barlow-condensed), sans-serif;
   font-weight: 600;
 }
-.balloon-text {
-  fill: var(--ink);
-  font-size: 15px;
-}
 .callout-num {
   display: inline-grid;
   place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
+  min-width: 1.5em;
+  height: 1.5em;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.85em;
 }
 
 /* Rubber stamp in a page corner */
@@ -242,27 +208,6 @@ body {
 .stamp-date {
   font-size: 0.85rem;
 }
-[data-motion="none"] .blueprint-part {
-  transition: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .blueprint-part {
-    transition: none;
-  }
-}
-
-/* Balloons and leader lines appear only once the drawing is taken apart. */
-.blueprint .leader,
-.blueprint .balloon,
-.blueprint .balloon-text {
-  transition: opacity 300ms ease;
-}
-.blueprint svg[data-exploded="false"] .leader,
-.blueprint svg[data-exploded="false"] .balloon,
-.blueprint svg[data-exploded="false"] .balloon-text {
-  opacity: 0;
-}
-
 /* Screenshots sit in a drafting frame; missing ones are drawn as an empty sheet. */
 .project-image,
 .image-placeholder {
@@ -280,4 +225,664 @@ body {
   stroke: color-mix(in srgb, var(--ink) 35%, transparent);
   stroke-width: 1;
   stroke-dasharray: 4 3;
+}
+
+.drafting-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.drafting-button:disabled:hover {
+  background: var(--paper);
+  color: inherit;
+}
+
+/* ================= The book ================= */
+
+.desk {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 2rem;
+  overflow-x: clip;
+}
+.desk-bar {
+  width: min(100%, 1180px);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+}
+.desk-noscript {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.book-stage {
+  /* Page size follows the window: never wider than half the screen or taller than it. */
+  --page-w: min(44vw, 520px, calc((100dvh - 190px) / 1.36));
+  --page-h: calc(var(--page-w) * 1.36);
+  --sheet: #f6f8fc;
+  --sheet-ink: #163457;
+  --cloth: #1c3c66;
+  --foil: #e8eef7;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.book-viewport {
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  perspective: 2600px;
+  animation: book-land 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes book-land {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(24deg);
+  }
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+/* A closed book sits centred on the desk. */
+.book-viewport[data-state="closed-front"] .book {
+  transform: translateX(calc(var(--page-w) * -0.5));
+}
+.book-viewport[data-state="closed-back"] .book {
+  transform: translateX(calc(var(--page-w) * 0.5));
+}
+
+/* The page block under the leaves: its edges give the book thickness. */
+.block {
+  position: absolute;
+  top: 0;
+  width: var(--page-w);
+  height: 100%;
+  background: var(--sheet);
+}
+.block-right {
+  left: 50%;
+  border-radius: 0 4px 4px 0;
+  box-shadow:
+    1px 1px 0 #d6deea, 2px 2px 0 #f7f9fc, 3px 3px 0 #d6deea, 4px 4px 0 #f7f9fc, 5px 5px 0 #ccd6e3,
+    7px 7px 0 var(--cloth), 14px 22px 34px rgb(5 18 38 / 0.5);
+}
+.block-left {
+  left: 0;
+  border-radius: 4px 0 0 4px;
+  box-shadow:
+    -1px 1px 0 #d6deea, -2px 2px 0 #f7f9fc, -3px 3px 0 #d6deea, -4px 4px 0 #f7f9fc, -5px 5px 0 #ccd6e3,
+    -7px 7px 0 var(--cloth), -14px 22px 34px rgb(5 18 38 / 0.5);
+}
+.block[data-empty="true"] {
+  visibility: hidden;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--page-w);
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1000ms cubic-bezier(0.35, 0.05, 0.2, 1);
+}
+.leaf[data-turned="true"] {
+  transform: rotateY(-180deg);
+}
+/* On a closed book the cover lifts a little under the pointer: an invitation to open it. */
+@media (hover: hover) {
+  .book-viewport[data-state="closed-front"][data-motion="full"] .leaf[data-leaf="0"]:hover {
+    transform: rotateY(-16deg);
+  }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  container-type: inline-size;
+  cursor: pointer;
+}
+.face.back {
+  transform: rotateY(180deg);
+}
+/* Light falls across a page while it is in the air. */
+.leaf[data-moving="true"] .face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to left, rgb(5 18 38 / 0.28), transparent 65%);
+  animation: leaf-shade 1000ms ease both;
+}
+@keyframes leaf-shade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ---- Paper pages ---- */
+.paper {
+  --paper: var(--sheet);
+  --ink: var(--sheet-ink);
+  --accent: #1f5fd1;
+  --stamp: #b4362c;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--sheet-ink);
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(rgb(31 95 209 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(31 95 209 / 0.07) 1px, transparent 1px);
+  background-size: 4.5cqi 4.5cqi;
+  font-size: max(13px, 3cqi);
+  line-height: 1.5;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16%;
+  pointer-events: none;
+}
+.paper-right::before {
+  left: 0;
+  background: linear-gradient(to right, rgb(10 30 60 / 0.22), rgb(10 30 60 / 0.05) 45%, transparent);
+}
+.paper-left::before {
+  right: 0;
+  background: linear-gradient(to left, rgb(10 30 60 / 0.22), rgb(10 30 60 / 0.05) 45%, transparent);
+}
+.paper-inner {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  padding: 7cqi 8cqi 2cqi;
+}
+.paper-folio {
+  padding: 0 8cqi 4cqi;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 600;
+  text-align: right;
+}
+.paper-left .paper-folio {
+  text-align: left;
+}
+.page-title {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 2.6em;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.page-subtitle {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.45em;
+  font-weight: 600;
+  margin-top: 0.3em;
+}
+.paper .drafting-button {
+  padding: 0.35em 0.9em 0.4em;
+}
+.paper .title-block {
+  min-width: 0;
+  font-size: 0.8em;
+}
+
+/* ---- Cloth covers ---- */
+.cloth {
+  position: absolute;
+  inset: 0;
+  color: var(--foil);
+  background-color: var(--cloth);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.08), transparent 60%);
+}
+.cloth-front {
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: inset 7px 0 10px -4px rgb(0 0 0 / 0.45), inset -1px 0 0 rgb(255 255 255 / 0.08);
+}
+.cloth-back {
+  border-radius: 6px 2px 2px 6px;
+  box-shadow: inset -7px 0 10px -4px rgb(0 0 0 / 0.45);
+}
+.cover-frame {
+  position: absolute;
+  inset: 6cqi 6cqi 6cqi 8cqi;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqi;
+  padding: 7cqi 6cqi 5cqi;
+  border: 1.5px solid rgb(232 238 247 / 0.5);
+  box-shadow: inset 0 0 0 5px var(--cloth), inset 0 0 0 6px rgb(232 238 247 / 0.3);
+}
+.cover-kicker {
+  font-size: 3.2cqi;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+.cover-title {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 15cqi;
+  font-weight: 600;
+  line-height: 0.95;
+  padding-bottom: 0.08em;
+  letter-spacing: -0.01em;
+  /* Silver foil pressed into the cloth. */
+  background: linear-gradient(100deg, #b9c8dd 0%, #ffffff 30%, #9fb3cf 55%, #f3f6fb 80%, #b9c8dd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.4));
+}
+.cover-role {
+  font-size: 3.6cqi;
+  opacity: 0.9;
+}
+.cover-mark {
+  width: 38cqi;
+  margin: auto;
+  fill: none;
+  stroke: rgb(232 238 247 / 0.45);
+  stroke-width: 1;
+}
+.cover-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqi;
+  font-size: 3.2cqi;
+}
+.cover-open {
+  border-bottom: 1px solid rgb(232 238 247 / 0.6);
+}
+.cover-quick {
+  padding: 0.35em 0.9em;
+  border: 1px solid rgb(232 238 247 / 0.6);
+  cursor: pointer;
+}
+.cover-quick:hover {
+  background: var(--foil);
+  color: var(--cloth);
+}
+
+/* ---- Contents ---- */
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin-top: 0.6em;
+  font-size: 1.2em;
+}
+.toc button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 0.5em;
+  text-align: left;
+  cursor: pointer;
+}
+.toc button:hover > span:first-child {
+  color: var(--accent);
+}
+.toc-dots {
+  flex: 1;
+  border-bottom: 1.5px dotted currentColor;
+  opacity: 0.45;
+}
+.toc-num {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 600;
+}
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin-top: 0.6em;
+  font-size: 1.2em;
+}
+
+/* ---- Project drawings ---- */
+.sketch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  margin: 0;
+}
+.sketch-art {
+  position: relative;
+}
+.sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sketch .ink {
+  fill: none;
+  stroke: var(--sheet-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.sketch[data-visible="true"] .ink {
+  animation: ink-draw 900ms ease forwards;
+  animation-delay: calc(var(--d, 0ms) + 350ms);
+}
+@keyframes ink-draw {
+  to { stroke-dashoffset: 0; }
+}
+.sketch .balloon {
+  fill: var(--sheet);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.sketch .balloon-text {
+  fill: var(--accent);
+  font-size: 12px;
+}
+.sketch .balloon,
+.sketch .balloon-text {
+  opacity: 0;
+}
+.sketch[data-visible="true"] .balloon,
+.sketch[data-visible="true"] .balloon-text {
+  animation: pop-in 300ms ease forwards 2s;
+}
+@keyframes pop-in {
+  to { opacity: 1; }
+}
+.sketch-render-area {
+  position: absolute;
+}
+.sketch-render {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+}
+.sketch-render img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.render-line {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 14px 2px rgb(31 95 209 / 0.6);
+  opacity: 0;
+}
+.sketch[data-visible="true"] .sketch-render {
+  animation: render-reveal 1200ms cubic-bezier(0.6, 0, 0.2, 1) 2.3s forwards;
+}
+.sketch[data-visible="true"] .render-line {
+  animation: render-sweep 1200ms cubic-bezier(0.6, 0, 0.2, 1) 2.3s forwards;
+}
+@keyframes render-reveal {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes render-sweep {
+  0% { left: 0; opacity: 1; }
+  92% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.sketch-legend {
+  display: grid;
+  gap: 0.4em;
+  font-size: 0.95em;
+}
+.sketch-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.sketch-legend .callout-num {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Navigation under the book ---- */
+.book-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, calc(var(--page-w) * 2));
+}
+.book-status {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+.book-hint {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ---- Reduced motion: everything lands in its final state at once ---- */
+[data-motion="none"].book-viewport,
+[data-motion="none"] .book,
+[data-motion="none"] .leaf {
+  animation: none;
+  transition: none;
+}
+[data-motion="none"] .sketch .ink {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+[data-motion="none"] .sketch .balloon,
+[data-motion="none"] .sketch .balloon-text {
+  animation: none;
+  opacity: 1;
+}
+[data-motion="none"] .sketch-render {
+  animation: none;
+  clip-path: none;
+}
+[data-motion="none"] .render-line,
+[data-motion="none"] .leaf .face::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-viewport,
+  .book,
+  .leaf {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---- Phones: one page at a time ---- */
+@media (max-width: 767px) {
+  .book-stage {
+    --page-w: 92vw;
+    --page-h: min(calc(var(--page-w) * 1.62), calc(100dvh - 170px));
+  }
+  .book-viewport {
+    width: var(--page-w);
+    overflow: hidden;
+  }
+  .book {
+    width: calc(var(--page-w) * 2);
+  }
+  .book-viewport[data-side] .book {
+    transform: translateX(calc(var(--page-w) * -1));
+  }
+  .book-viewport[data-side="left"] .book {
+    transform: none;
+  }
+  .block {
+    box-shadow: none;
+  }
+  .paper-inner {
+    overflow-y: auto;
+  }
+  .paper {
+    font-size: 14px;
+  }
+}
+
+/* Engineering title block at the foot of each drawing sheet. */
+.drawing-block {
+  margin-top: auto;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1.5px solid var(--ink);
+  font-size: 0.8em;
+}
+.drawing-block > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35em 0.6em;
+  border-left: 1px solid var(--ink);
+}
+.drawing-block > div:first-child {
+  border-left: 0;
+}
+.drawing-block dt {
+  opacity: 0.7;
+}
+.drawing-block dd {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+/* ================= Desk characters ================= */
+.mascots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+.mascot svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The climber drops in on a thread at the left of the desk, sways and climbs back. */
+.climber {
+  position: absolute;
+  top: 0;
+  left: max(3vw, calc(50% - 640px));
+  width: 56px;
+  animation: climber-drop 9s ease-in-out infinite;
+  transform-origin: top center;
+}
+.climber-thread {
+  position: absolute;
+  left: 27px;
+  bottom: 100%;
+  width: 1.5px;
+  height: 100vh;
+  background: var(--ink);
+  opacity: 0.6;
+}
+.climber-body {
+  display: block;
+  width: 56px;
+  animation: climber-sway 3s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+@keyframes climber-drop {
+  0%, 100% { transform: translateY(-110px); }
+  35%, 60% { transform: translateY(38vh); }
+  75% { transform: translateY(30vh); }
+}
+@keyframes climber-sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+/* The jet-bot flies a lazy loop around the book. */
+.jetbot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  animation: jetbot-loop 22s linear infinite;
+}
+.jetbot-body {
+  display: block;
+  width: 64px;
+  animation: jetbot-hover 1.6s ease-in-out infinite;
+}
+.jetbot-core {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.jetbot-flame {
+  stroke: #ff9b4a;
+  animation: jetbot-flame 0.25s steps(2) infinite;
+}
+@keyframes jetbot-loop {
+  0% { transform: translate(102vw, 70vh) rotate(-12deg); }
+  25% { transform: translate(78vw, 12vh) rotate(-6deg); }
+  50% { transform: translate(44vw, 3vh) scaleX(-1) rotate(6deg); }
+  75% { transform: translate(8vw, 62vh) scaleX(-1) rotate(10deg); }
+  100% { transform: translate(-12vw, 80vh) scaleX(-1) rotate(12deg); }
+}
+@keyframes jetbot-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes jetbot-flame {
+  to { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .climber,
+  .climber-body,
+  .jetbot,
+  .jetbot-body,
+  .jetbot-flame {
+    animation: none;
+  }
+  .climber { transform: translateY(26vh); }
+  .jetbot { transform: translate(86vw, 8vh); }
+}
+@media (max-width: 767px) {
+  .climber { left: 2vw; width: 40px; }
+  .climber-body { width: 40px; }
+  .climber-thread { left: 19px; }
+  .jetbot, .jetbot-body { width: 46px; }
 }

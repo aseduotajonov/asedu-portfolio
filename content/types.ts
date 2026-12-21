@@ -18,6 +18,8 @@ export interface Project {
   parts: Part[];
   screens: string[];
   date: string;
+  /** Absolute launch date, e.g. "December 2026". Never relative. */
+  launched?: string;
 }
 
 export interface Profile {

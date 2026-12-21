@@ -31,7 +31,7 @@ describe("QuickView", () => {
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("mailto:aseducoder@gmail.com");
     expect(hrefs).toContain("https://t.me/Asilbek_Otajonov");
-    expect(hrefs).toContain("/book");
+    expect(hrefs).toContain("/");
     expect(hrefs).toContain("/cv");
   });
 

@@ -9,5 +9,8 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.{ts,tsx}"],
+    // The on-disk module cache went stale whenever a new module appeared, so every file
+    // failed with "Vitest failed to find the current suite". This suite is small; skip it.
+    fsModuleCache: false,
   },
 });

@@ -18,7 +18,11 @@ export default function ProjectCard({ project }: { project: Project }) {
       <header className="flex flex-col items-start gap-3">
         <h3 className="font-display text-3xl font-semibold leading-none tracking-tight">{project.name}</h3>
         <StatusMark status={project.status} />
-        {project.slug === "prepnova" && <p className="text-sm opacity-75">{ui.launched}</p>}
+        {project.launched && (
+          <p className="text-sm opacity-75">
+            {ui.launchedLabel} {project.launched}
+          </p>
+        )}
         {link && (
           <a href={link} className="ink-link text-sm" target="_blank" rel="noreferrer">
             {project.url ? ui.liveSite : ui.screenshots}

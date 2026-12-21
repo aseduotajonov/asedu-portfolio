@@ -21,6 +21,7 @@ export const projects: Project[] = [
     ],
     screens: [],
     date: "2026-12",
+    launched: "December 2026",
   },
   {
     slug: "shaxmat-polvon",
