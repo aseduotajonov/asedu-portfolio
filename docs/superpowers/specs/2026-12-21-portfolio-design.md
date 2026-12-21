@@ -61,3 +61,13 @@ Foydalanuvchi: "g'ayrioddiy, kitobga o'xshasin degandim, bu hujjat bo'lib qolgan
 - Hujjat ko'rinishi `/quick` ga ko'chadi, muqovada va mundarijada "Quick view" tugmasi (30 soniya sharti shu orqali). `/book` -> `/` ga yo'naltiriladi.
 - Telefonda: bitta sahifali kitob, varaq 3D aylanadi.
 - Ilhom: Folio Flow, MengTo sketchbook (varaqlash), Blue Frame (chizmadan render), Bruno Simon (birinchi soniyadagi tajriba).
+
+## O'zgarish 2 (2026-12-21): 3D ish stoli
+Foydalanuvchi 3D yo'nalishlardan "aralash" variantni tanladi va "kitob shart emas" dedi. Yangi qaror:
+- Bosh sahifa `/` = tungi chizmachilik xonasidagi 3D ish stoli (Three.js, react-three-fiber). Stol ustidagi har buyum bitta bo'lim: monitor = PrepNova, shaxmat taxtasi = Shaxmat Polvon, kassa apparati (ekranida haqiqiy Asha skrinshoti) = Asha Market, telefon = Reja, eskiz daftari = men haqimda, markali konvert = aloqa. Chiroq iliq yorug'lik beradi, devorda chizmalar.
+- Buyumni bosish: kamera unga uchib boradi, yonda (telefonda pastdan) panel ochiladi: shtamp, muammo, nima qildim, texnologiyalar, havolalar va chizilib chiqadigan loyiha chizmasi. Esc yoki "Back to desk" qaytaradi; strelkalar bilan keyingi/oldingi buyum.
+- Pastda doim "On the desk" tugmalar qatori: klaviatura va ekran o'quvchi uchun xuddi shu buyumlar. "Quick view" va "CV" doim ko'rinadi.
+- Personajlar 3D'da: reaktiv robot xona bo'ylab uchadi, chizmakash chiroqdan ipda osilib tebranadi (original, Marvel emas).
+- Kam harakat rejimi: kamera sakrab o'tadi, personajlar to'xtaydi. WebGL bo'lmasa yoki JS bo'lmasa: tugmalar qatori va panel ishlaydi, `/quick` havolasi ko'rinadi.
+- CSS kitob (varaqlash) olib tashlanadi; loyiha chizmalari (Sketch) panelda qoladi. `/quick` o'zgarmaydi.
+- Modellar tashqi fayl emas, oddiy shakllardan kodda quriladi (bepul, tashqi so'rov yo'q, tez yuklanadi). Shrift yoki HDRI CDN'dan yuklanmaydi.

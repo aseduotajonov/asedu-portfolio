@@ -11,7 +11,7 @@ export default function QuickView() {
   return (
     <main className="sheet mx-auto w-full max-w-5xl break-words px-5 py-6 sm:px-10 sm:py-10">
       <div className="flex justify-end gap-4 text-sm">
-        <Link href="/" className="ink-link">{ui.openBook}</Link>
+        <Link href="/" className="ink-link">{ui.openDesk}</Link>
         <Link href="/cv" className="ink-link">{ui.cv}</Link>
         <ThemeToggle />
       </div>

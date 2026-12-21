@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { render, screen } from "@testing-library/react";
-import Sketch from "@/components/book/Sketch";
+import Sketch from "@/components/Sketch";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
 

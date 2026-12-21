@@ -236,329 +236,6 @@ body {
   color: inherit;
 }
 
-/* ================= The book ================= */
-
-.desk {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem 1rem 2rem;
-  overflow-x: clip;
-}
-.desk-bar {
-  width: min(100%, 1180px);
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1.25rem;
-  font-size: 0.95rem;
-}
-.desk-noscript {
-  max-width: 40rem;
-  margin: 1rem auto 0;
-  padding: 0.75rem 1rem;
-  border: 1.5px solid var(--ink);
-  background: var(--paper);
-}
-
-.book-stage {
-  /* Page size follows the window: never wider than half the screen or taller than it. */
-  --page-w: min(44vw, 520px, calc((100dvh - 190px) / 1.36));
-  --page-h: calc(var(--page-w) * 1.36);
-  --sheet: #f6f8fc;
-  --sheet-ink: #163457;
-  --cloth: #1c3c66;
-  --foil: #e8eef7;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1rem;
-  margin-top: 1.25rem;
-}
-
-.book-viewport {
-  width: calc(var(--page-w) * 2);
-  height: var(--page-h);
-  perspective: 2600px;
-  animation: book-land 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes book-land {
-  from {
-    opacity: 0;
-    transform: translateY(40px) rotateX(24deg);
-  }
-}
-
-.book {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 900ms cubic-bezier(0.3, 0.1, 0.2, 1);
-}
-/* A closed book sits centred on the desk. */
-.book-viewport[data-state="closed-front"] .book {
-  transform: translateX(calc(var(--page-w) * -0.5));
-}
-.book-viewport[data-state="closed-back"] .book {
-  transform: translateX(calc(var(--page-w) * 0.5));
-}
-
-/* The page block under the leaves: its edges give the book thickness. */
-.block {
-  position: absolute;
-  top: 0;
-  width: var(--page-w);
-  height: 100%;
-  background: var(--sheet);
-}
-.block-right {
-  left: 50%;
-  border-radius: 0 4px 4px 0;
-  box-shadow:
-    1px 1px 0 #d6deea, 2px 2px 0 #f7f9fc, 3px 3px 0 #d6deea, 4px 4px 0 #f7f9fc, 5px 5px 0 #ccd6e3,
-    7px 7px 0 var(--cloth), 14px 22px 34px rgb(5 18 38 / 0.5);
-}
-.block-left {
-  left: 0;
-  border-radius: 4px 0 0 4px;
-  box-shadow:
-    -1px 1px 0 #d6deea, -2px 2px 0 #f7f9fc, -3px 3px 0 #d6deea, -4px 4px 0 #f7f9fc, -5px 5px 0 #ccd6e3,
-    -7px 7px 0 var(--cloth), -14px 22px 34px rgb(5 18 38 / 0.5);
-}
-.block[data-empty="true"] {
-  visibility: hidden;
-}
-
-.leaf {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--page-w);
-  height: 100%;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-  transition: transform 1000ms cubic-bezier(0.35, 0.05, 0.2, 1);
-}
-.leaf[data-turned="true"] {
-  transform: rotateY(-180deg);
-}
-/* On a closed book the cover lifts a little under the pointer: an invitation to open it. */
-@media (hover: hover) {
-  .book-viewport[data-state="closed-front"][data-motion="full"] .leaf[data-leaf="0"]:hover {
-    transform: rotateY(-16deg);
-  }
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  container-type: inline-size;
-  cursor: pointer;
-}
-.face.back {
-  transform: rotateY(180deg);
-}
-/* Light falls across a page while it is in the air. */
-.leaf[data-moving="true"] .face::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to left, rgb(5 18 38 / 0.28), transparent 65%);
-  animation: leaf-shade 1000ms ease both;
-}
-@keyframes leaf-shade {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; }
-}
-
-/* ---- Paper pages ---- */
-.paper {
-  --paper: var(--sheet);
-  --ink: var(--sheet-ink);
-  --accent: #1f5fd1;
-  --stamp: #b4362c;
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  color: var(--sheet-ink);
-  background-color: var(--sheet);
-  background-image:
-    linear-gradient(rgb(31 95 209 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(31 95 209 / 0.07) 1px, transparent 1px);
-  background-size: 4.5cqi 4.5cqi;
-  font-size: max(13px, 3cqi);
-  line-height: 1.5;
-}
-.paper::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 16%;
-  pointer-events: none;
-}
-.paper-right::before {
-  left: 0;
-  background: linear-gradient(to right, rgb(10 30 60 / 0.22), rgb(10 30 60 / 0.05) 45%, transparent);
-}
-.paper-left::before {
-  right: 0;
-  background: linear-gradient(to left, rgb(10 30 60 / 0.22), rgb(10 30 60 / 0.05) 45%, transparent);
-}
-.paper-inner {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8em;
-  padding: 7cqi 8cqi 2cqi;
-}
-.paper-folio {
-  padding: 0 8cqi 4cqi;
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-weight: 600;
-  text-align: right;
-}
-.paper-left .paper-folio {
-  text-align: left;
-}
-.page-title {
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-size: 2.6em;
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-}
-.page-subtitle {
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-size: 1.45em;
-  font-weight: 600;
-  margin-top: 0.3em;
-}
-.paper .drafting-button {
-  padding: 0.35em 0.9em 0.4em;
-}
-.paper .title-block {
-  min-width: 0;
-  font-size: 0.8em;
-}
-
-/* ---- Cloth covers ---- */
-.cloth {
-  position: absolute;
-  inset: 0;
-  color: var(--foil);
-  background-color: var(--cloth);
-  background-image:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 3px),
-    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.08), transparent 60%);
-}
-.cloth-front {
-  border-radius: 2px 6px 6px 2px;
-  box-shadow: inset 7px 0 10px -4px rgb(0 0 0 / 0.45), inset -1px 0 0 rgb(255 255 255 / 0.08);
-}
-.cloth-back {
-  border-radius: 6px 2px 2px 6px;
-  box-shadow: inset -7px 0 10px -4px rgb(0 0 0 / 0.45);
-}
-.cover-frame {
-  position: absolute;
-  inset: 6cqi 6cqi 6cqi 8cqi;
-  display: flex;
-  flex-direction: column;
-  gap: 2cqi;
-  padding: 7cqi 6cqi 5cqi;
-  border: 1.5px solid rgb(232 238 247 / 0.5);
-  box-shadow: inset 0 0 0 5px var(--cloth), inset 0 0 0 6px rgb(232 238 247 / 0.3);
-}
-.cover-kicker {
-  font-size: 3.2cqi;
-  letter-spacing: 0.06em;
-  opacity: 0.8;
-}
-.cover-title {
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-size: 15cqi;
-  font-weight: 600;
-  line-height: 0.95;
-  padding-bottom: 0.08em;
-  letter-spacing: -0.01em;
-  /* Silver foil pressed into the cloth. */
-  background: linear-gradient(100deg, #b9c8dd 0%, #ffffff 30%, #9fb3cf 55%, #f3f6fb 80%, #b9c8dd 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.4));
-}
-.cover-role {
-  font-size: 3.6cqi;
-  opacity: 0.9;
-}
-.cover-mark {
-  width: 38cqi;
-  margin: auto;
-  fill: none;
-  stroke: rgb(232 238 247 / 0.45);
-  stroke-width: 1;
-}
-.cover-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2cqi;
-  font-size: 3.2cqi;
-}
-.cover-open {
-  border-bottom: 1px solid rgb(232 238 247 / 0.6);
-}
-.cover-quick {
-  padding: 0.35em 0.9em;
-  border: 1px solid rgb(232 238 247 / 0.6);
-  cursor: pointer;
-}
-.cover-quick:hover {
-  background: var(--foil);
-  color: var(--cloth);
-}
-
-/* ---- Contents ---- */
-.toc {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55em;
-  margin-top: 0.6em;
-  font-size: 1.2em;
-}
-.toc button {
-  display: flex;
-  width: 100%;
-  align-items: baseline;
-  gap: 0.5em;
-  text-align: left;
-  cursor: pointer;
-}
-.toc button:hover > span:first-child {
-  color: var(--accent);
-}
-.toc-dots {
-  flex: 1;
-  border-bottom: 1.5px dotted currentColor;
-  opacity: 0.45;
-}
-.toc-num {
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-weight: 600;
-}
 .contact-list {
   display: flex;
   flex-direction: column;
@@ -674,215 +351,316 @@ body {
   color: var(--accent);
 }
 
-/* ---- Navigation under the book ---- */
-.book-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: min(100%, calc(var(--page-w) * 2));
+
+/* ================= The 3D desk ================= */
+/* Night drafting room: the scene fills the window; title, item bar and the sheet float over it. */
+
+.desk {
+  --night: #0b1524;
+  --night-ink: #e6eef8;
+  --night-line: rgb(207 224 245 / 0.45);
+  --lamp: #ffd29a;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--night-ink);
 }
-.book-status {
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
+.desk-canvas {
+  position: absolute;
+  inset: 0;
+}
+.desk-loading,
+.desk-nowebgl {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(90%, 30rem);
   text-align: center;
-}
-.book-hint {
-  font-size: 0.85rem;
-  opacity: 0.7;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.25rem;
+  opacity: 0.8;
 }
 
-/* ---- Reduced motion: everything lands in its final state at once ---- */
-[data-motion="none"].book-viewport,
-[data-motion="none"] .book,
-[data-motion="none"] .leaf {
-  animation: none;
-  transition: none;
+/* Name and role in an engineering title block, top left. */
+.desk-head {
+  position: absolute;
+  inset: 1rem 1rem auto;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  pointer-events: none;
 }
-[data-motion="none"] .sketch .ink {
-  animation: none;
-  stroke-dashoffset: 0;
+.desk-head > * {
+  pointer-events: auto;
 }
-[data-motion="none"] .sketch .balloon,
-[data-motion="none"] .sketch .balloon-text {
-  animation: none;
-  opacity: 1;
+.desk-title {
+  border: 1.5px solid var(--night-line);
+  background: rgb(11 21 36 / 0.62);
+  backdrop-filter: blur(6px);
+  padding: 0.55rem 0.95rem 0.6rem;
 }
-[data-motion="none"] .sketch-render {
-  animation: none;
-  clip-path: none;
+.desk-title h1 {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1;
 }
-[data-motion="none"] .render-line,
-[data-motion="none"] .leaf .face::after {
-  display: none;
+.desk-title p {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  opacity: 0.78;
 }
+.desk-links {
+  display: flex;
+  gap: 0.6rem;
+}
+.desk-link {
+  border: 1.5px solid var(--night-line);
+  background: rgb(11 21 36 / 0.62);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: border-color 150ms, color 150ms;
+}
+.desk-link:hover {
+  border-color: var(--lamp);
+  color: var(--lamp);
+}
+.desk-noscript {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 20;
+  width: min(90%, 30rem);
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--night-line);
+  text-align: center;
+}
+.desk-noscript a {
+  text-decoration: underline;
+}
+
+/* The same objects as buttons: for keyboards, screen readers and anyone who prefers a list. */
+.desk-items {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.1rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  pointer-events: none;
+  transition: right 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.desk-items ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+.desk-items button {
+  border: 1.5px solid var(--night-line);
+  background: rgb(11 21 36 / 0.7);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms, background-color 150ms;
+}
+.desk-items button:hover,
+.desk-items button[data-hovered="true"] {
+  border-color: var(--lamp);
+  color: var(--lamp);
+}
+.desk-items button[aria-pressed="true"] {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  color: var(--night);
+}
+.desk-hint {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  text-shadow: 0 1px 6px var(--night);
+}
+.desk-app[data-focused="true"] .desk-items {
+  right: min(30rem, 42vw);
+}
+.desk-app[data-focused="true"] .desk-hint {
+  visibility: hidden;
+}
+
+/* The project sheet: always light drafting paper, whatever the site theme. */
+.desk-panel {
+  --paper: #f6f8fc;
+  --sheet: #f6f8fc;
+  --ink: #163457;
+  --sheet-ink: #163457;
+  --grid: #bcd0e3;
+  --accent: #1f5fd1;
+  --stamp: #b4362c;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  width: min(30rem, 42vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--grid) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 40%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  box-shadow: -18px 0 40px rgb(0 0 0 / 0.35);
+  animation: sheet-in 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes sheet-in {
+  from { translate: 100% 0; }
+}
+.panel-back {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.panel-back:hover {
+  color: var(--accent);
+}
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem 1.5rem 2rem;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.panel-title {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.panel-title:focus {
+  outline: none;
+}
+.panel-subtitle {
+  margin-top: 0.4rem;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.panel-meta {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.panel-lead {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+/* Phones: the sheet rises from the bottom and the object stays visible above it. */
+@media (max-width: 767px) {
+  .desk-head {
+    inset: 0.6rem 0.6rem auto;
+  }
+  .desk-title {
+    padding: 0.4rem 0.7rem;
+  }
+  .desk-title p {
+    font-size: 0.8rem;
+  }
+  .desk-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .desk-link {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .desk-hint {
+    display: none;
+  }
+  .desk-items {
+    bottom: 0.75rem;
+  }
+  .desk-items button {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.95rem;
+  }
+  .desk-app[data-focused="true"] .desk-items {
+    display: none;
+  }
+  .desk-panel {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 58dvh;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -12px 30px rgb(0 0 0 / 0.35);
+    animation-name: sheet-up;
+  }
+  .panel-back {
+    border-radius: 14px 14px 0 0;
+  }
+  .panel-title {
+    font-size: 1.9rem;
+  }
+}
+@keyframes sheet-up {
+  from { translate: 0 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .book-viewport,
-  .book,
-  .leaf {
+  .desk-panel,
+  .desk-items {
     animation: none;
     transition: none;
   }
-}
-
-/* ---- Phones: one page at a time ---- */
-@media (max-width: 767px) {
-  .book-stage {
-    --page-w: 92vw;
-    --page-h: min(calc(var(--page-w) * 1.62), calc(100dvh - 170px));
+  .sketch .ink,
+  .sketch .balloon,
+  .sketch .balloon-text,
+  .sketch .sketch-render {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    clip-path: none;
   }
-  .book-viewport {
-    width: var(--page-w);
-    overflow: hidden;
+  .sketch .render-line {
+    display: none;
   }
-  .book {
-    width: calc(var(--page-w) * 2);
-  }
-  .book-viewport[data-side] .book {
-    transform: translateX(calc(var(--page-w) * -1));
-  }
-  .book-viewport[data-side="left"] .book {
-    transform: none;
-  }
-  .block {
-    box-shadow: none;
-  }
-  .paper-inner {
-    overflow-y: auto;
-  }
-  .paper {
-    font-size: 14px;
-  }
-}
-
-/* Engineering title block at the foot of each drawing sheet. */
-.drawing-block {
-  margin-top: auto;
-  align-self: stretch;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1.5px solid var(--ink);
-  font-size: 0.8em;
-}
-.drawing-block > div {
-  display: flex;
-  flex-direction: column;
-  padding: 0.35em 0.6em;
-  border-left: 1px solid var(--ink);
-}
-.drawing-block > div:first-child {
-  border-left: 0;
-}
-.drawing-block dt {
-  opacity: 0.7;
-}
-.drawing-block dd {
-  font-family: var(--font-barlow-condensed), sans-serif;
-  font-size: 1.3em;
-  font-weight: 600;
-}
-
-/* ================= Desk characters ================= */
-.mascots {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 30;
-  overflow: hidden;
-}
-.mascot svg {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The climber drops in on a thread at the left of the desk, sways and climbs back. */
-.climber {
-  position: absolute;
-  top: 0;
-  left: max(3vw, calc(50% - 640px));
-  width: 56px;
-  animation: climber-drop 9s ease-in-out infinite;
-  transform-origin: top center;
-}
-.climber-thread {
-  position: absolute;
-  left: 27px;
-  bottom: 100%;
-  width: 1.5px;
-  height: 100vh;
-  background: var(--ink);
-  opacity: 0.6;
-}
-.climber-body {
-  display: block;
-  width: 56px;
-  animation: climber-sway 3s ease-in-out infinite;
-  transform-origin: 50% 0;
-}
-@keyframes climber-drop {
-  0%, 100% { transform: translateY(-110px); }
-  35%, 60% { transform: translateY(38vh); }
-  75% { transform: translateY(30vh); }
-}
-@keyframes climber-sway {
-  0%, 100% { transform: rotate(-7deg); }
-  50% { transform: rotate(7deg); }
-}
-
-/* The jet-bot flies a lazy loop around the book. */
-.jetbot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 64px;
-  animation: jetbot-loop 22s linear infinite;
-}
-.jetbot-body {
-  display: block;
-  width: 64px;
-  animation: jetbot-hover 1.6s ease-in-out infinite;
-}
-.jetbot-core {
-  fill: var(--accent);
-  stroke: var(--accent);
-}
-.jetbot-flame {
-  stroke: #ff9b4a;
-  animation: jetbot-flame 0.25s steps(2) infinite;
-}
-@keyframes jetbot-loop {
-  0% { transform: translate(102vw, 70vh) rotate(-12deg); }
-  25% { transform: translate(78vw, 12vh) rotate(-6deg); }
-  50% { transform: translate(44vw, 3vh) scaleX(-1) rotate(6deg); }
-  75% { transform: translate(8vw, 62vh) scaleX(-1) rotate(10deg); }
-  100% { transform: translate(-12vw, 80vh) scaleX(-1) rotate(12deg); }
-}
-@keyframes jetbot-hover {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes jetbot-flame {
-  to { opacity: 0.35; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .climber,
-  .climber-body,
-  .jetbot,
-  .jetbot-body,
-  .jetbot-flame {
-    animation: none;
-  }
-  .climber { transform: translateY(26vh); }
-  .jetbot { transform: translate(86vw, 8vh); }
-}
-@media (max-width: 767px) {
-  .climber { left: 2vw; width: 40px; }
-  .climber-body { width: 40px; }
-  .climber-thread { left: 19px; }
-  .jetbot, .jetbot-body { width: 46px; }
 }

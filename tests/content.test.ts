@@ -49,8 +49,8 @@ test("profile contact details", () => {
 });
 
 test("every ui string is filled", () => {
-  const keys = ["openBook", "backToQuick", "liveSite", "statusLive", "statusDone", "statusWip", "launchedLabel",
-    "cv", "printCv", "contact", "about", "howIWork", "notFoundTitle", "notFoundHome", "openTheBook", "contents"];
+  const keys = ["openDesk", "backToQuick", "liveSite", "statusLive", "statusDone", "statusWip", "launchedLabel",
+    "cv", "printCv", "contact", "about", "howIWork", "notFoundTitle", "notFoundHome", "onTheDesk", "backToDesk", "deskHint", "noWebgl"];
   for (const k of keys) expect((ui as Record<string, string>)[k]?.trim(), k).toBeTruthy();
 });
 
