@@ -4,8 +4,6 @@ import { OVERVIEW, deskItems, type View } from "@/lib/desk";
 import { OVERVIEW_NARROW, frameFor, progressFrom, stopView, tourStops, viewAt } from "@/lib/tour";
 
 const stops = tourStops(deskItems(projects));
-const dist = (v: View) =>
-  Math.hypot(v.eye[0] - v.target[0], v.eye[1] - v.target[1], v.eye[2] - v.target[2]);
 
 describe("tourStops", () => {
   test("starts with intro, then one stop per desk item", () => {
@@ -38,11 +36,16 @@ describe("frameFor", () => {
     expect(v.target[0] - view.target[0]).toBeCloseTo(dx);
   });
 
-  test("narrow: steps back 1.7x and lowers the target", () => {
+  test("narrow: scales about the target, aims lower, ignores side", () => {
     const v = frameFor(view, "right", true);
     const d = Math.hypot(0, 0.5, 2);
-    expect(Math.hypot(v.eye[0] - view.target[0], v.eye[1] - view.target[1], v.eye[2] - view.target[2])).toBeCloseTo(d * 1.7);
-    expect(v.target[1]).toBeLessThan(0.5);
+    expect(v.eye[0]).toBeCloseTo(0);
+    expect(v.eye[1]).toBeCloseTo(0.5 + 0.5 * 1.7);
+    expect(v.eye[2]).toBeCloseTo(2 * 1.7);
+    expect(v.target[0]).toBe(0);
+    expect(v.target[1]).toBeCloseTo(0.5 - 0.3 * d);
+    expect(v.target[2]).toBe(0);
+    expect(frameFor(view, "left", true)).toEqual(v);
   });
 
   test("does not mutate the input", () => {
@@ -78,8 +81,8 @@ describe("viewAt", () => {
     expect(viewAt(stops, 99, false)).toEqual(stopView(stops[stops.length - 1], false));
   });
 
-  test("dist helper sanity", () => {
-    expect(dist(viewAt(stops, 0, false))).toBeGreaterThan(0);
+  test("works for narrow screens", () => {
+    expect(viewAt(stops, 2, true)).toEqual(stopView(stops[2], true));
   });
 });
 
@@ -96,9 +99,9 @@ describe("progressFrom", () => {
 
   test("handles empty and zero-length gaps", () => {
     expect(progressFrom([], 50)).toBe(0);
-    const p = progressFrom([100, 100], 100);
+    const p = progressFrom([0, 100, 100], 100);
     expect(Number.isFinite(p)).toBe(true);
-    expect(p).toBeGreaterThanOrEqual(0);
-    expect(p).toBeLessThanOrEqual(1);
+    expect(p).toBeGreaterThanOrEqual(1);
+    expect(p).toBeLessThanOrEqual(2);
   });
 });

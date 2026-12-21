@@ -20,8 +20,6 @@ export interface DeskSceneProps {
   reducedMotion: boolean;
 }
 
-/** On a tall phone screen the doorway view steps back and widens so most of the desk fits. */
-
 export default function DeskScene({ items, focused, hovered, onPick, onHover, narrow, reducedMotion }: DeskSceneProps) {
   const item = items.find((i) => i.id === focused) ?? null;
   const view = item ? frameFor(item.view, "right", narrow) : narrow ? OVERVIEW_NARROW : OVERVIEW;
