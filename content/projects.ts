@@ -58,7 +58,11 @@ export const projects: Project[] = [
       { id: "db", label: "Local SQLite database, works offline" },
       { id: "bot", label: "Optional Telegram reports bot" },
     ],
-    screens: [],
+    screens: [
+      "/screens/asha-market/kassa-light.png",
+      "/screens/asha-market/admin-boshqaruv-light.png",
+      "/screens/asha-market/admin-ombor-light.png",
+    ],
     date: "2026-12",
   },
   {

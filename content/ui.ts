@@ -15,6 +15,7 @@ export const ui: Record<string, string> = {
   notFoundHome: "Back to the start",
   explode: "Take it apart",
   part: "Part",
+  screenshotOf: "Screenshot of",
   drawingOf: "Drawing of",
   nextPage: "Next page",
   prevPage: "Previous page",

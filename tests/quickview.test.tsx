@@ -48,3 +48,11 @@ describe("QuickView", () => {
     expect(classes.some((c) => /(^|\s)(min-)?w-\[\d{3,}px\]/.test(c))).toBe(false);
   });
 });
+
+test("shows a screenshot only for projects that have one", () => {
+  const { container } = render(<QuickView />);
+  const imgs = [...container.querySelectorAll("[data-testid=projects] img")];
+  expect(imgs).toHaveLength(1);
+  expect(imgs[0]).toHaveAttribute("src", "/screens/asha-market/kassa-light.png");
+  expect(container.querySelectorAll("[data-testid=projects] [role=img]")).toHaveLength(0);
+});

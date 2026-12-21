@@ -1,5 +1,6 @@
 import type { Project } from "@/content/types";
 import { ui } from "@/content/ui";
+import ProjectImage from "@/components/ProjectImage";
 import BlueprintDiagram from "./BlueprintDiagram";
 import Stamp from "./Stamp";
 
@@ -7,8 +8,9 @@ export default function Spread({ project }: { project: Project }) {
   const link = project.url ?? project.repoUrl;
   return (
     <div className="grid h-full gap-10 md:grid-cols-2">
-      <div className="spread-left">
+      <div className="spread-left flex flex-col gap-6">
         <BlueprintDiagram project={project} />
+        <ProjectImage src={project.screens[0]} alt={`${ui.screenshotOf} ${project.name}`} />
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-4">

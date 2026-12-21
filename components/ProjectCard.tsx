@@ -1,6 +1,7 @@
 import type { Project, Status } from "@/content/types";
 import { ui } from "@/content/ui";
 import { statusLabel } from "@/lib/status";
+import ProjectImage from "./ProjectImage";
 
 export function StatusMark({ status }: { status: Status }) {
   return (
@@ -37,6 +38,9 @@ export default function ProjectCard({ project }: { project: Project }) {
           <span className="field-label">{ui.stack}: </span>
           {project.stack.join(", ")}
         </p>
+        {project.screens[0] && (
+          <ProjectImage src={project.screens[0]} alt={`${ui.screenshotOf} ${project.name}`} />
+        )}
       </div>
     </article>
   );

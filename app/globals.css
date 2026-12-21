@@ -262,3 +262,22 @@ body {
 .blueprint svg[data-exploded="false"] .balloon-text {
   opacity: 0;
 }
+
+/* Screenshots sit in a drafting frame; missing ones are drawn as an empty sheet. */
+.project-image,
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.project-image {
+  object-fit: cover;
+  object-position: top left;
+}
+.image-placeholder svg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 35%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
