@@ -985,3 +985,18 @@ body {
 
 .card-shots { display: grid; gap: 0.6rem; }
 .card-shots .project-image { width: 100%; height: auto; border: 1px solid currentColor; border-radius: 4px; }
+
+.intro-more { max-width: 36rem; margin-top: 1.1rem; }
+.intro-more-title {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--lamp);
+}
+.intro-chips { margin-top: 0.4rem; }
+.intro-chips li { background: rgb(11 21 36 / 0.55); color: #e6eef8; border-color: rgb(230 238 248 / 0.5); }
+.intro-why { margin-top: 0.5rem; font-size: 0.92rem; color: rgb(230 238 248 / 0.78); }
+.intro-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.6rem; font-size: 0.95rem; }
+.intro-links .ink-link { color: var(--lamp); }
+@media (max-width: 640px) { .intro-why { display: none; } }

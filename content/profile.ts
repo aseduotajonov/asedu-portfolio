@@ -12,6 +12,21 @@ export const profile: Profile = {
   teaching: "I have taught maths at a learning centre.",
   howIWork:
     "I decide what to build and why, and I own every product decision. I write code with AI to move fast, then I ship it, test it and learn from the people who use it.",
-  services: ["Websites and landing pages", "Web and mobile UI design"],
+  services: [
+    "Websites and landing pages",
+    "Web and mobile UI design",
+    "Computer setup, security and network help",
+  ],
+  interests: [
+    { name: "Travel", why: "Travel helps me think for myself and find new ideas." },
+    { name: "Esports", why: "Teamwork, logic and accuracy get better with competitive games." },
+    { name: "Movies", why: "Films teach life lessons and experience." },
+    { name: "Physics", why: "Physics trains the imagination." },
+  ],
+  elsewhere: [
+    { label: "YouTube", url: "https://youtube.com/@AsilbekDasturchi" },
+    { label: "Instagram", url: "https://www.instagram.com/otajonov_asilbek_blog/" },
+    { label: "Telegram blog", url: "https://t.me/Asilbek_Otajonov_Blog" },
+  ],
   cvNote: "A full CV is on the way.",
 };

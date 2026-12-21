@@ -10,6 +10,8 @@ export const ui = {
   printCv: "Save as PDF",
   contact: "Contact",
   about: "About me",
+  interestsLabel: "Outside of code",
+  elsewhereLabel: "Find me elsewhere",
   howIWork: "How I work",
   notFoundTitle: "This page is not on the desk.",
   notFoundHome: "Back to the desk",

@@ -33,6 +33,25 @@ export function IntroSheet({ next }: { next: string }) {
       </h1>
       <p className="intro-role">{profile.role}</p>
       <p className="intro-about">{profile.about}</p>
+      <div className="intro-more">
+        <h2 className="intro-more-title">{ui.interestsLabel}</h2>
+        <ul className="chips chips-small intro-chips">
+          {profile.interests.map((i) => (
+            <li key={i.name} title={i.why}>
+              {i.name}
+            </li>
+          ))}
+        </ul>
+        <p className="intro-why">{profile.interests.map((i) => i.why).join(" ")}</p>
+        <p className="intro-links">
+          <span>{ui.elsewhereLabel}:</span>
+          {profile.elsewhere.map((l) => (
+            <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="ink-link">
+              {l.label}
+            </a>
+          ))}
+        </p>
+      </div>
       <div className="intro-actions">
         <a href={`#${next}`} className="scroll-cue">
           <span>{ui.scrollCue}</span>
