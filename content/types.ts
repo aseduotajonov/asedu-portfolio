@@ -36,6 +36,5 @@ export interface Profile {
   howIWork: string;
   services: string[];
   interests: { name: string; why: string }[];
-  elsewhere: { label: string; url: string }[];
   cvNote: string;
 }

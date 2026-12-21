@@ -23,10 +23,5 @@ export const profile: Profile = {
     { name: "Movies", why: "Films teach life lessons and experience." },
     { name: "Physics", why: "Physics trains the imagination." },
   ],
-  elsewhere: [
-    { label: "YouTube", url: "https://youtube.com/@AsilbekDasturchi" },
-    { label: "Instagram", url: "https://www.instagram.com/otajonov_asilbek_blog/" },
-    { label: "Telegram blog", url: "https://t.me/Asilbek_Otajonov_Blog" },
-  ],
   cvNote: "A full CV is on the way.",
 };
