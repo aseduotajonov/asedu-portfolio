@@ -14,6 +14,8 @@ import { monthLabel, timeline, toolbox } from "@/lib/toolbox";
 
 const TOOLS = toolbox(projects);
 const WORK = timeline(projects);
+/** When every project shares one month, repeating it four times says nothing. */
+const SHOW_DATES = new Set(WORK.map((w) => w.date)).size > 1;
 
 const handle = (url: string) => url.split("/").pop();
 
@@ -197,7 +199,7 @@ export function AboutSheet() {
               <span className="status-mark" data-status={w.status}>
                 {statusLabel(w.status)}
               </span>
-              <span className="timeline-date">{monthLabel(w.date)}</span>
+              {SHOW_DATES && <span className="timeline-date">{monthLabel(w.date)}</span>}
             </li>
           ))}
         </ol>

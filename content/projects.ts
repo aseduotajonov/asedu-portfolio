@@ -46,7 +46,6 @@ export const projects: Project[] = [
       "33 openings and over 3,000 lines to learn, each drilled on a spaced-repetition schedule (SM-2) so it comes back just before you would forget it.",
       "1281 puzzles taken from Lichess, plus short lessons.",
       "Available in 11 languages.",
-      "Progress syncs between devices after Google sign-in.",
       "Premium is requested through a Telegram bot and is free for everyone while the app is new.",
     ],
     stack: ["React 19", "Vite", "TypeScript", "Tailwind 4", "chess.js", "Node API (Vercel serverless)", "Neon",
