@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { RefObject } from "react";
 import Tour from "@/components/tour/Tour";
@@ -87,14 +87,72 @@ describe("Tour", () => {
     const rail = screen.getByRole("navigation", { name: ui.chapters });
     const links = within(rail).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual(IDS.map((id) => `#${id}`));
-    expect(links.map((a) => a.textContent)).toEqual(LABELS.map((l) => expect.stringContaining(l)));
+    expect(links.map((a) => a.textContent)).toEqual(LABELS.map((l, i) => `0${i} ${l}`));
+    expect(within(rail).getByRole("link", { name: "01 PrepNova" })).toHaveAttribute("href", "#prepnova");
     expect(links[0]).toHaveAttribute("aria-current", "step");
     for (const a of links.slice(1)) expect(a).not.toHaveAttribute("aria-current");
   });
 
-  test("the scene starts at progress 0", async () => {
+  test("scrolling moves the current chapter and the scene's progress, holding on a tall card", async () => {
+    // Page layout in pixels: a 1000px viewport; About is a tall card (2300px).
+    const layout: Record<string, [top: number, height: number]> = {
+      intro: [0, 1000],
+      prepnova: [1000, 1300],
+      "shaxmat-polvon": [2300, 1300],
+      "asha-market": [3600, 1300],
+      reja: [4900, 1300],
+      about: [6200, 2300],
+      contact: [8500, 1000],
+    };
+    const box = (el: HTMLElement) => layout[el.id] ?? [0, 0];
+    vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
+      return box(this)[0];
+    });
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+      return box(this)[1];
+    });
+    vi.spyOn(window, "innerHeight", "get").mockReturnValue(1000);
+    let scrollY = 0;
+    vi.spyOn(window, "scrollY", "get").mockImplementation(() => scrollY);
+    let frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      frames.push(cb);
+      return frames.length;
+    });
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    const scrollTo = (y: number) =>
+      act(() => {
+        scrollY = y;
+        window.dispatchEvent(new Event("scroll"));
+        const run = frames;
+        frames = [];
+        for (const f of run) f(0);
+      });
+
     render(<Tour />);
-    expect(await screen.findByTestId("scene")).toHaveAttribute("data-progress", "0");
+    const scene = await screen.findByTestId("scene");
+    const links = within(screen.getByRole("navigation", { name: ui.chapters })).getAllByRole("link");
+    const current = () => links.findIndex((a) => a.getAttribute("aria-current") === "step");
+
+    await scrollTo(0);
+    expect(current()).toBe(0);
+
+    // Viewport centre 1650 = PrepNova's arrive point (top 1000 + 1300/2).
+    await scrollTo(1150);
+    expect(current()).toBe(1);
+    expect(scene).toHaveAttribute("data-progress", "1");
+
+    // About holds from 6850 (arrive) to 7850 (bottom 8500 - 650): reading its lower part keeps the camera there.
+    await scrollTo(6350);
+    expect(current()).toBe(5);
+    expect(scene).toHaveAttribute("data-progress", "5");
+    await scrollTo(7350);
+    expect(current()).toBe(5);
+
+    // Contact arrives at 9000; half way between 7850 and 9000 the camera is between stops.
+    await scrollTo(7925);
+    expect(current()).toBe(6);
+    expect(Number(scene.getAttribute("data-progress"))).toBeCloseTo(5.5);
   });
 
   test("picking an object in the scene scrolls to its chapter", async () => {

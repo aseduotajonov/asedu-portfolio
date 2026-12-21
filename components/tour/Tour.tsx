@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
 import { deskItems } from "@/lib/desk";
-import { INTRO_ID, progressFrom, tourStops } from "@/lib/tour";
+import { INTRO_ID, progressFromRanges, tourStops } from "@/lib/tour";
 import { useMedia } from "@/lib/useMedia";
 import Chapter, { type ChapterKind } from "./Chapter";
 import { AboutSheet, ContactSheet, IntroSheet, ProjectSheet } from "./sheets";
@@ -25,9 +25,10 @@ const KIND: Record<string, ChapterKind> = Object.fromEntries([
 ]);
 
 /**
- * How much of a chapter, in viewport heights, counts as its stage. A chapter's anchor is the
- * middle of its stage, so a long card (taller than the stage) still has the camera arrive
- * while its head is on screen; for chapters no taller than this it is simply their centre.
+ * How much of a chapter, in viewport heights, counts as its stage. The camera arrives at a
+ * chapter when the viewport centre reaches the middle of its first stage-height and holds until
+ * the middle of its last stage-height, so a long card is read with the object still framed.
+ * For a chapter no taller than this, arrive and leave are both its centre.
  */
 const STAGE = 1.3;
 
@@ -36,6 +37,13 @@ const NO_JS_CSS =
   "<style>.sketch .ink{stroke-dashoffset:0!important;animation:none!important}" +
   ".sketch .balloon,.sketch .balloon-text{opacity:1!important}" +
   ".sketch .sketch-render{clip-path:none!important}.tour-loading{display:none}</style>";
+
+/** Top of an element in page pixels (sum of offsetTop up the offsetParent chain). */
+function pageTop(el: HTMLElement): number {
+  let top = 0;
+  for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) top += e.offsetTop;
+  return top;
+}
 
 export default function Tour() {
   const progress = useRef(0);
@@ -52,13 +60,14 @@ export default function Tour() {
     const measure = () => {
       frame = 0;
       const vh = window.innerHeight;
-      const anchors = STOPS.map((s) => {
+      const ranges = STOPS.map((s) => {
         const el = document.getElementById(s.id);
-        if (!el) return 0;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        return top + Math.min(el.offsetHeight, STAGE * vh) / 2;
+        if (!el) return { arrive: 0, leave: 0 };
+        const top = pageTop(el);
+        const arrive = top + Math.min(el.offsetHeight, STAGE * vh) / 2;
+        return { arrive, leave: Math.max(arrive, top + el.offsetHeight - (STAGE * vh) / 2) };
       });
-      const p = progressFrom(anchors, window.scrollY + vh / 2);
+      const p = progressFromRanges(ranges, window.scrollY + vh / 2);
       progress.current = p;
       if (bar.current) bar.current.style.transform = `scaleX(${LAST ? p / LAST : 0})`;
       const step = Math.round(p);
@@ -85,6 +94,9 @@ export default function Tour() {
   }, []);
 
   const pick = (id: string) => {
+    // The page scrolls under a still pointer: drop the hover so the object doesn't stay lifted.
+    setHovered(null);
+    document.body.style.cursor = "";
     document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   };
 
@@ -121,9 +133,9 @@ export default function Tour() {
                 onFocus={() => setHovered(s.id)}
                 onBlur={() => setHovered(null)}
               >
-                <span className="rail-num" aria-hidden="true">
+                <span className="rail-num">
                   {String(i).padStart(2, "0")}
-                </span>
+                </span>{" "}
                 <span className="rail-label">{s.id === INTRO_ID ? ui.start : s.label}</span>
               </a>
             </li>

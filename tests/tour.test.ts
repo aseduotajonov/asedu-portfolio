@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { projects } from "@/content/projects";
 import { OVERVIEW, deskItems, type View } from "@/lib/desk";
-import { OVERVIEW_NARROW, frameFor, progressFrom, stopView, tourStops, viewAt } from "@/lib/tour";
+import { OVERVIEW_NARROW, frameFor, progressFromRanges, stopView, tourStops, viewAt } from "@/lib/tour";
 
 const stops = tourStops(deskItems(projects));
 
@@ -86,22 +86,37 @@ describe("viewAt", () => {
   });
 });
 
-describe("progressFrom", () => {
-  const a = [100, 300, 700];
-  test("maps page position to progress", () => {
-    expect(progressFrom(a, 0)).toBe(0);
-    expect(progressFrom(a, 100)).toBe(0);
-    expect(progressFrom(a, 200)).toBeCloseTo(0.5);
-    expect(progressFrom(a, 500)).toBeCloseTo(1.5);
-    expect(progressFrom(a, 700)).toBe(2);
-    expect(progressFrom(a, 900)).toBe(2);
+describe("progressFromRanges", () => {
+  // Chapter 0 holds 100..100, chapter 1 holds 300..500, chapter 2 holds 900..1200.
+  const r = [
+    { arrive: 100, leave: 100 },
+    { arrive: 300, leave: 500 },
+    { arrive: 900, leave: 1200 },
+  ];
+
+  test("is 0 before the first chapter and the last index after the last", () => {
+    expect(progressFromRanges(r, 0)).toBe(0);
+    expect(progressFromRanges(r, 100)).toBe(0);
+    expect(progressFromRanges(r, 1200)).toBe(2);
+    expect(progressFromRanges(r, 5000)).toBe(2);
   });
 
-  test("handles empty and zero-length gaps", () => {
-    expect(progressFrom([], 50)).toBe(0);
-    const p = progressFrom([0, 100, 100], 100);
+  test("holds on a chapter for its whole range", () => {
+    for (const y of [300, 350, 420, 500]) expect(progressFromRanges(r, y)).toBe(1);
+    for (const y of [900, 1000, 1199]) expect(progressFromRanges(r, y)).toBe(2);
+  });
+
+  test("interpolates between one chapter's leave and the next one's arrive", () => {
+    expect(progressFromRanges(r, 200)).toBeCloseTo(0.5);
+    expect(progressFromRanges(r, 600)).toBeCloseTo(1.25);
+    expect(progressFromRanges(r, 800)).toBeCloseTo(1.75);
+  });
+
+  test("handles empty input and zero-length gaps", () => {
+    expect(progressFromRanges([], 50)).toBe(0);
+    const p = progressFromRanges([{ arrive: 0, leave: 100 }, { arrive: 100, leave: 100 }], 100);
     expect(Number.isFinite(p)).toBe(true);
-    expect(p).toBeGreaterThanOrEqual(1);
-    expect(p).toBeLessThanOrEqual(2);
+    expect(p).toBeGreaterThanOrEqual(0);
+    expect(p).toBeLessThanOrEqual(1);
   });
 });

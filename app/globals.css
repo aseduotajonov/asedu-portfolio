@@ -870,8 +870,30 @@ body {
     right: 0;
     translate: none;
   }
+  /* Visually hidden, but the chapter links stay in the accessibility tree and the tab order. */
   .tour-rail ol {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* A keyboard user tabbing into the rail sees it as a small panel under the progress line. */
+  .tour-rail:focus-within ol {
+    top: 0.6rem;
+    left: 0.6rem;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.4rem;
+    overflow: visible;
+    clip-path: none;
+    align-items: stretch;
+    border: 1.5px solid var(--night-line);
+    background: var(--night);
   }
   .tour-bar {
     display: block;

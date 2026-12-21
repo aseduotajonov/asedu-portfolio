@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
@@ -23,7 +23,11 @@ export interface DeskSceneProps {
 }
 
 export default function DeskScene({ items, stops, progress, hovered, onPick, onHover, narrow, reducedMotion }: DeskSceneProps) {
-  const start = stopView(stops[0], narrow);
+  // R3F rebuilds the camera whenever this prop changes, so it is fixed at mount; CameraRig keeps fov in step.
+  const [camera] = useState(() => {
+    const start = stopView(stops[0], narrow);
+    return { fov: narrow ? 50 : 40, position: start.eye, near: 0.05, far: 40 };
+  });
 
   return (
     <Canvas
@@ -31,7 +35,7 @@ export default function DeskScene({ items, stops, progress, hovered, onPick, onH
       dpr={[1, 1.75]}
       // The page moves the camera through a ref without re-rendering, so the scene must keep drawing.
       frameloop="always"
-      camera={{ fov: narrow ? 50 : 40, position: start.eye, near: 0.05, far: 40 }}
+      camera={camera}
       fallback={<p className="desk-nowebgl">{ui.noWebgl}</p>}
     >
       <color attach="background" args={["#0b1524"]} />
@@ -96,6 +100,9 @@ function Pickable({
   };
   const click = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
+    // The page scrolls away under a still pointer, so no pointer-out will come: clear the hover now.
+    document.body.style.cursor = "";
+    onHover(null);
     onPick(item.id);
   };
 

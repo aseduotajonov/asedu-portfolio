@@ -73,14 +73,29 @@ export function viewAt(stops: Stop[], progress: number, narrow: boolean): View {
   return { eye: lerp3(a.eye, b.eye, t), target: lerp3(a.target, b.target, t) };
 }
 
-/** Progress (0..n-1) from ascending chapter-centre pixel positions and the viewport centre `y`. */
-export function progressFrom(anchors: number[], y: number): number {
-  const n = anchors.length;
-  if (n === 0 || y <= anchors[0]) return 0;
-  if (y >= anchors[n - 1]) return n - 1;
-  let k = 0;
-  while (k < n - 2 && y >= anchors[k + 1]) k++;
-  const gap = anchors[k + 1] - anchors[k];
-  if (gap <= 0) return k + 1;
-  return k + (y - anchors[k]) / gap;
+/** Where, in page pixels of the viewport centre, the camera reaches a chapter and where it starts to leave. */
+export interface HoldRange {
+  arrive: number;
+  leave: number;
+}
+
+/**
+ * Progress (0..n-1) from ascending chapter hold ranges and the viewport centre `y`.
+ * Inside a chapter's range the progress holds at its index, so the camera stays put while a
+ * long card is read; between one chapter's leave and the next one's arrive it moves linearly.
+ */
+export function progressFromRanges(ranges: HoldRange[], y: number): number {
+  const n = ranges.length;
+  if (n === 0 || y <= ranges[0].arrive) return 0;
+  for (let k = 0; k < n; k++) {
+    const { arrive, leave } = ranges[k];
+    if (y >= arrive && y <= leave) return k;
+    if (k === n - 1) return k;
+    const next = ranges[k + 1].arrive;
+    if (y > leave && y < next) {
+      const gap = next - leave;
+      return gap > 0 ? k + (y - leave) / gap : k + 1;
+    }
+  }
+  return n - 1;
 }
