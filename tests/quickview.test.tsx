@@ -50,11 +50,9 @@ describe("QuickView", () => {
   });
 });
 
-test("shows each project's first screenshot, or a placeholder when it has none", () => {
+test("shows each project's first screenshot and nothing for a project without one", () => {
   const { container } = render(<QuickView />);
   const imgs = [...container.querySelectorAll("[data-testid=projects] img")];
   expect(imgs.map((i) => i.getAttribute("src"))).toEqual(projects.flatMap((p) => (p.screens[0] ? [p.screens[0]] : [])));
-  expect(container.querySelectorAll("[data-testid=projects] [role=img]")).toHaveLength(
-    projects.filter((p) => !p.screens[0]).length,
-  );
+  expect(container.querySelectorAll("[data-testid=projects] [role=img]")).toHaveLength(0);
 });
