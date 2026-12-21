@@ -1,27 +1,24 @@
 import Link from "next/link";
-import Desk from "@/components/desk/Desk";
-import { profile } from "@/content/profile";
+import Tour from "@/components/tour/Tour";
 import { ui } from "@/content/ui";
 
 export default function Home() {
   return (
-    <main className="desk">
-      <header className="desk-head">
-        <div className="desk-title">
-          <h1>{profile.name}</h1>
-          <p>{profile.role}</p>
-        </div>
-        <div className="desk-links">
-          <Link href="/quick" className="desk-link">{ui.backToQuick}</Link>
-          <Link href="/cv" className="desk-link">{ui.cv}</Link>
-        </div>
-      </header>
+    <main className="tour">
+      <div className="tour-links">
+        <Link href="/quick" className="night-button">
+          {ui.backToQuick}
+        </Link>
+        <Link href="/cv" className="night-button">
+          {ui.cv}
+        </Link>
+      </div>
       <noscript>
-        <p className="desk-noscript">
+        <p className="tour-noscript">
           {ui.noJs} <a href="/quick">{ui.backToQuick}</a>
         </p>
       </noscript>
-      <Desk />
+      <Tour />
     </main>
   );
 }
