@@ -1,0 +1,8 @@
+.claude
+.superpowers
+docs
+.next
+node_modules
+.git
+tests
+*.tsbuildinfo
