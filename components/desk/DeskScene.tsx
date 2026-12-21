@@ -1,57 +1,58 @@
 "use client";
 
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
-import { OVERVIEW, type DeskItem, type View } from "@/lib/desk";
-import { OVERVIEW_NARROW, frameFor } from "@/lib/tour";
+import type { DeskItem } from "@/lib/desk";
+import { stopView, viewAt, type Stop } from "@/lib/tour";
 import { Climber, JetBot } from "./mascots";
 import { DeskTable, Lamp, OBJECTS, Room } from "./objects";
 
 export interface DeskSceneProps {
   items: DeskItem[];
-  focused: string | null;
+  stops: Stop[];
+  /** Scroll progress in stop units (0 = intro), written by the page on scroll and read every frame. */
+  progress: RefObject<number>;
   hovered: string | null;
-  onPick: (id: string | null) => void;
+  onPick: (id: string) => void;
   onHover: (id: string | null) => void;
   narrow: boolean;
   reducedMotion: boolean;
 }
 
-export default function DeskScene({ items, focused, hovered, onPick, onHover, narrow, reducedMotion }: DeskSceneProps) {
-  const item = items.find((i) => i.id === focused) ?? null;
-  const view = item ? frameFor(item.view, "right", narrow) : narrow ? OVERVIEW_NARROW : OVERVIEW;
+export default function DeskScene({ items, stops, progress, hovered, onPick, onHover, narrow, reducedMotion }: DeskSceneProps) {
+  const start = stopView(stops[0], narrow);
 
   return (
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      frameloop={reducedMotion ? "demand" : "always"}
-      camera={{ fov: narrow ? 50 : 40, position: (narrow ? OVERVIEW_NARROW : OVERVIEW).eye, near: 0.05, far: 40 }}
+      // The page moves the camera through a ref without re-rendering, so the scene must keep drawing.
+      frameloop="always"
+      camera={{ fov: narrow ? 50 : 40, position: start.eye, near: 0.05, far: 40 }}
       fallback={<p className="desk-nowebgl">{ui.noWebgl}</p>}
-      onPointerMissed={() => onPick(null)}
     >
       <color attach="background" args={["#0b1524"]} />
       <fog attach="fog" args={["#0b1524", 7, 15]} />
-      <hemisphereLight args={["#5d7fb5", "#1a1008", 0.55]} />
-      <directionalLight position={[-4, 5, 3]} intensity={0.35} color="#8fb0e8" />
+      <hemisphereLight args={["#6d8fc4", "#1a1008", 0.8]} />
+      <directionalLight position={[-4, 5, 3]} intensity={0.3} color="#8fb0e8" />
       <Room />
       <DeskTable />
-      <Lamp />
+      <Lamp reducedMotion={reducedMotion} />
       {items.map((i) => {
         const Obj = OBJECTS[i.id];
         const screenshot = i.slug ? projects.find((p) => p.slug === i.slug)?.screens[0] : undefined;
         return (
-          <Pickable key={i.id} item={i} lifted={hovered === i.id && focused !== i.id} onPick={onPick} onHover={onHover} still={reducedMotion}>
+          <Pickable key={i.id} item={i} lifted={hovered === i.id} onPick={onPick} onHover={onHover} still={reducedMotion}>
             {Obj && <Obj screenshot={screenshot} />}
           </Pickable>
         );
       })}
       <JetBot still={reducedMotion} />
       <Climber still={reducedMotion} />
-      <CameraRig view={view} fov={narrow ? 50 : 40} parallax={!item && !reducedMotion} snap={reducedMotion} />
+      <CameraRig stops={stops} progress={progress} narrow={narrow} snap={reducedMotion} />
     </Canvas>
   );
 }
@@ -107,26 +108,35 @@ function Pickable({
   );
 }
 
-/** Glides the camera to the current view; in the overview it drifts a little with the pointer. */
-function CameraRig({ view, fov, parallax, snap }: { view: View; fov: number; parallax: boolean; snap: boolean }) {
-  const look = useRef(new THREE.Vector3(...OVERVIEW.target));
+/**
+ * Follows the scroll: reads the progress ref every frame and eases the camera toward the view for it.
+ * With reduced motion it snaps to the nearest stop. In the intro it drifts a little with the pointer.
+ */
+function CameraRig({ stops, progress, narrow, snap }: { stops: Stop[]; progress: RefObject<number>; narrow: boolean; snap: boolean }) {
+  const look = useRef<THREE.Vector3 | null>(null);
   const eye = useRef(new THREE.Vector3());
   const target = useRef(new THREE.Vector3());
 
   useFrame((state, dt) => {
     const cam = state.camera as THREE.PerspectiveCamera;
+    const fov = narrow ? 50 : 40;
     if (cam.fov !== fov) {
       cam.fov = fov;
       cam.updateProjectionMatrix();
     }
+    const p = progress.current ?? 0;
+    const view = snap
+      ? stopView(stops[Math.min(stops.length - 1, Math.max(0, Math.round(p)))], narrow)
+      : viewAt(stops, p, narrow);
     eye.current.set(...view.eye);
     target.current.set(...view.target);
-    if (parallax) {
+    if (!snap && p < 0.5) {
       eye.current.x += state.pointer.x * 0.3;
       eye.current.y += state.pointer.y * 0.15;
     }
-    // Frame-rate independent easing: about 90% of the way in 0.75 s.
-    const k = snap ? 1 : 1 - Math.exp(-dt * 3);
+    // Frame-rate independent easing: about 90% of the way in 0.6 s.
+    const k = snap ? 1 : 1 - Math.exp(-dt * 4);
+    if (!look.current) look.current = target.current.clone();
     cam.position.lerp(eye.current, k);
     look.current.lerp(target.current, k);
     cam.lookAt(look.current);

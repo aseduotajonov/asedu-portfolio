@@ -320,3 +320,77 @@ export function wallGrid() {
   tex.repeat.set(10, 4);
   return tex;
 }
+
+/** Night sky seen through the window: deep blue fading up, a few stars and a pale moon. */
+export function moonSky() {
+  return paint(256, 512, (g) => {
+    const sky = g.createLinearGradient(0, 0, 0, 512);
+    sky.addColorStop(0, "#0e1c33");
+    sky.addColorStop(0.65, "#1d3558");
+    sky.addColorStop(1, "#2c4a72");
+    g.fillStyle = sky;
+    g.fillRect(0, 0, 256, 512);
+    // Fixed star positions so the sky looks the same on every visit.
+    const stars = [
+      [28, 40, 1.4], [92, 22, 1], [150, 64, 1.2], [214, 30, 1], [60, 120, 1], [200, 140, 1.5],
+      [120, 170, 1], [30, 230, 1.2], [230, 250, 1], [96, 300, 1], [170, 330, 1.2], [44, 380, 1],
+    ];
+    g.fillStyle = "#e6eef8";
+    for (const [x, y, r] of stars) {
+      g.globalAlpha = 0.5 + (r - 1) * 0.8;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    // Moon with a soft halo.
+    const halo = g.createRadialGradient(176, 110, 14, 176, 110, 70);
+    halo.addColorStop(0, "rgba(230,238,248,0.35)");
+    halo.addColorStop(1, "rgba(230,238,248,0)");
+    g.fillStyle = halo;
+    g.fillRect(100, 40, 160, 150);
+    g.fillStyle = "#dfe8f5";
+    g.beginPath();
+    g.arc(176, 110, 22, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "rgba(160,180,210,0.35)";
+    for (const [x, y, r] of [[168, 104, 5], [184, 118, 3.5], [172, 121, 2.5]]) {
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+    // Distant rooftops along the bottom.
+    g.fillStyle = "#0b1524";
+    g.beginPath();
+    g.moveTo(0, 512);
+    for (const [x, y] of [[0, 470], [40, 470], [40, 452], [90, 452], [90, 480], [130, 480], [130, 440], [150, 428], [170, 440], [170, 466], [220, 466], [220, 456], [256, 456]]) g.lineTo(x, y);
+    g.lineTo(256, 512);
+    g.fill();
+    g.fillStyle = "#ffd29a";
+    g.globalAlpha = 0.6;
+    for (const [x, y] of [[56, 462], [140, 450], [196, 474]]) g.fillRect(x, y, 5, 6);
+    g.globalAlpha = 1;
+  });
+}
+
+/** Dark woven rug under the desk: a muted field with a border stripe. */
+export function rugWeave() {
+  return paint(512, 320, (g) => {
+    g.fillStyle = "#22324a";
+    g.fillRect(0, 0, 512, 320);
+    g.strokeStyle = "rgba(230,238,248,0.04)";
+    g.lineWidth = 1;
+    for (let y = 0; y < 320; y += 4) {
+      g.beginPath();
+      g.moveTo(0, y);
+      g.lineTo(512, y);
+      g.stroke();
+    }
+    g.strokeStyle = "#344a6a";
+    g.lineWidth = 12;
+    g.strokeRect(18, 18, 476, 284);
+    g.strokeStyle = "rgba(180,54,44,0.8)";
+    g.lineWidth = 3;
+    g.strokeRect(34, 34, 444, 252);
+  });
+}

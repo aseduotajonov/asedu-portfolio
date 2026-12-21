@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import {
   blueprintSheet,
   chessTop,
   draftingMat,
   envelopeTop,
+  moonSky,
   prepnovaScreen,
   rejaScreen,
+  rugWeave,
   sketchbookCover,
   tillPlaceholder,
   wallGrid,
@@ -45,25 +48,32 @@ export function Rod({ from, to, r, color, metal = 0.5 }: { from: THREE.Vector3Tu
 
 /* ---------------- Room and furniture ---------------- */
 
+const WALL_Z = -1.4;
+
 export function Room() {
   const grid = usePainted(wallGrid);
   const s0 = usePainted(() => blueprintSheet(0));
   const s1 = usePainted(() => blueprintSheet(1));
   const s2 = usePainted(() => blueprintSheet(2));
   const sheets: [THREE.Texture, THREE.Vector3Tuple, number][] = [
-    [s0, [-1.7, 1.35, -1.39], 0.03],
-    [s1, [-0.35, 1.6, -1.39], -0.02],
-    [s2, [1.25, 1.4, -1.39], 0.015],
+    [s0, [-2.1, 0.85, WALL_Z + 0.01], 0.03],
+    [s1, [0.35, 1.3, WALL_Z + 0.01], -0.02],
+    [s2, [1.05, 0.75, WALL_Z + 0.01], 0.015],
   ];
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.76, 0]} receiveShadow>
         <planeGeometry args={[30, 30]} />
-        <meshStandardMaterial color="#0d1726" roughness={0.95} />
+        <meshStandardMaterial color="#121c2b" roughness={0.95} />
       </mesh>
-      <mesh position={[0, 1.6, -1.4]} receiveShadow>
+      <mesh position={[0, 1.6, WALL_Z]} receiveShadow>
         <planeGeometry args={[16, 6]} />
         <meshStandardMaterial map={grid} roughness={0.9} />
+      </mesh>
+      {/* skirting board where the wall meets the floor */}
+      <mesh position={[0, -0.7, WALL_Z + 0.01]}>
+        <boxGeometry args={[16, 0.12, 0.02]} />
+        <meshStandardMaterial color="#1c2a40" roughness={0.8} />
       </mesh>
       {sheets.map(([tex, pos, rot], i) => (
         <group key={i} position={pos} rotation-z={rot}>
@@ -80,7 +90,135 @@ export function Room() {
           ))}
         </group>
       ))}
+      <Window />
+      <Shelf />
+      <Rug />
     </group>
+  );
+}
+
+/** Tall window on the back wall, left of centre, with a moonlit sky and a cool light falling on the desk. */
+function Window() {
+  const sky = usePainted(moonSky);
+  const [x, y, w, h] = [-0.85, 0.82, 0.74, 1.14];
+  const [target] = useState(() => new THREE.Object3D());
+  const frame = "#22324a";
+  const bars: [THREE.Vector3Tuple, THREE.Vector3Tuple][] = [
+    [[0, h / 2 + 0.03, 0], [w + 0.12, 0.06, 0.06]],
+    [[0, -h / 2 - 0.03, 0.02], [w + 0.2, 0.06, 0.12]],
+    [[-w / 2 - 0.03, 0, 0], [0.06, h + 0.12, 0.06]],
+    [[w / 2 + 0.03, 0, 0], [0.06, h + 0.12, 0.06]],
+    [[0, 0, 0.01], [0.03, h, 0.03]],
+    [[0, h * 0.18, 0.01], [w, 0.03, 0.03]],
+  ];
+  return (
+    <group position={[x, y, WALL_Z + 0.02]}>
+      <mesh>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial map={sky} toneMapped={false} />
+      </mesh>
+      {bars.map(([p, s], i) => (
+        <mesh key={i} position={p}>
+          <boxGeometry args={s} />
+          <meshStandardMaterial color={frame} roughness={0.7} />
+        </mesh>
+      ))}
+      {/* faint moonlight through the glass onto the desk */}
+      <primitive object={target} position={[0.5, -y, 1.3]} />
+      <spotLight
+        position={[0, 0.2, -0.3]}
+        target={target}
+        color="#9db8e8"
+        intensity={2.2}
+        distance={6}
+        angle={0.55}
+        penumbra={0.9}
+        decay={1.2}
+      />
+      {/* soft spill on the wall around the frame */}
+      <pointLight position={[0, 0, 0.35]} color="#7f9fd6" intensity={0.5} distance={1.8} decay={1.5} />
+    </group>
+  );
+}
+
+const BOOKS: [number, number, number, string][] = [
+  // x offset, height, thickness, colour
+  [-0.36, 0.26, 0.05, "#1f5fd1"],
+  [-0.305, 0.22, 0.045, "#b4362c"],
+  [-0.255, 0.28, 0.05, "#e6eef8"],
+  [-0.2, 0.24, 0.04, "#163457"],
+  [-0.155, 0.2, 0.045, "#c9a46a"],
+  [-0.05, 0.22, 0.05, "#2c4a72"],
+  [0.0, 0.25, 0.04, "#b4362c"],
+];
+
+/** Wall shelf on the right with a row of books and a small plant. */
+function Shelf() {
+  const books = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = books.current;
+    if (!m) return;
+    const o = new THREE.Object3D();
+    const c = new THREE.Color();
+    BOOKS.forEach(([dx, bh, bt, color], i) => {
+      o.position.set(dx, 0.02 + bh / 2, 0);
+      o.rotation.set(0, 0, i === 4 ? 0.22 : 0);
+      if (i === 4) o.position.x += 0.02;
+      o.scale.set(bt, bh, 0.17);
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+      m.setColorAt(i, c.set(color));
+    });
+    m.instanceMatrix.needsUpdate = true;
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  }, []);
+
+  return (
+    <group position={[2.12, 0.62, WALL_Z + 0.14]}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[1.0, 0.04, 0.26]} />
+        <meshStandardMaterial color="#5a3a22" roughness={0.7} />
+      </mesh>
+      {[-0.38, 0.38].map((bx) => (
+        <mesh key={bx} position={[bx, -0.08, -0.08]}>
+          <boxGeometry args={[0.03, 0.14, 0.1]} />
+          <meshStandardMaterial color="#26303c" metalness={0.5} roughness={0.4} />
+        </mesh>
+      ))}
+      <instancedMesh ref={books} args={[undefined, undefined, BOOKS.length]} castShadow>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial roughness={0.75} />
+      </instancedMesh>
+      {/* small plant in a clay pot */}
+      <group position={[0.3, 0.02, 0]}>
+        <mesh position={[0, 0.06, 0]} castShadow>
+          <cylinderGeometry args={[0.06, 0.045, 0.12, 16]} />
+          <meshStandardMaterial color="#b4632c" roughness={0.8} />
+        </mesh>
+        {[
+          [0, 0.17, 0, 0.07],
+          [-0.05, 0.14, 0.02, 0.05],
+          [0.05, 0.15, -0.01, 0.055],
+          [0.01, 0.23, 0.01, 0.045],
+        ].map(([lx, ly, lz, r], i) => (
+          <mesh key={i} position={[lx, ly, lz]} scale={[1, 1.25, 1]} castShadow>
+            <sphereGeometry args={[r, 10, 8]} />
+            <meshStandardMaterial color={i % 2 ? "#3f7a4a" : "#2f6a3c"} roughness={0.8} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+/** Dark rug under the desk so the floor is not a void. */
+function Rug() {
+  const tex = usePainted(rugWeave);
+  return (
+    <mesh rotation-x={-Math.PI / 2} position={[0, -0.755, 0.55]} receiveShadow>
+      <planeGeometry args={[5.6, 3.6]} />
+      <meshStandardMaterial map={tex} roughness={1} />
+    </mesh>
   );
 }
 
@@ -137,8 +275,22 @@ export function DeskTable() {
   );
 }
 
-/** Adjustable drafting lamp. Returns its own warm spot light pointed at the desk. */
-export function Lamp() {
+const LAMP_INTENSITY = 9;
+const BULB_ON = new THREE.Color("#fff1d6");
+const BULB_OFF = new THREE.Color("#3a2c1c");
+
+/** Lamp brightness (0..1) `t` seconds after the first frame: off, then a 1.2 s ease-out with one flicker. */
+function lampLevel(t: number): number {
+  const s = t - 0.4;
+  if (s <= 0) return 0;
+  if (s >= 1.2) return 1;
+  const x = s / 1.2;
+  const eased = 1 - (1 - x) ** 3;
+  return s > 0.45 && s < 0.53 ? eased * 0.25 : eased;
+}
+
+/** Adjustable drafting lamp. Returns its own warm spot light pointed at the desk; it switches on after mount. */
+export function Lamp({ reducedMotion }: { reducedMotion: boolean }) {
   const base: THREE.Vector3Tuple = [-1.85, 0.03, -0.55];
   const elbow: THREE.Vector3Tuple = [-1.78, 0.8, -0.66];
   const head: THREE.Vector3Tuple = [-1.3, 1.08, -0.36];
@@ -146,6 +298,16 @@ export function Lamp() {
   const dir = aim.clone().sub(new THREE.Vector3(...head)).normalize();
   const shadeQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
   const [target] = useState(() => new THREE.Object3D());
+  const light = useRef<THREE.SpotLight>(null);
+  const bulb = useRef<THREE.MeshBasicMaterial>(null);
+  const firstFrame = useRef<number | null>(null);
+
+  useFrame(({ clock }) => {
+    if (firstFrame.current === null) firstFrame.current = clock.elapsedTime;
+    const level = reducedMotion ? 1 : lampLevel(clock.elapsedTime - firstFrame.current);
+    if (light.current) light.current.intensity = LAMP_INTENSITY * level;
+    if (bulb.current) bulb.current.color.lerpColors(BULB_OFF, BULB_ON, level);
+  });
 
   return (
     <group>
@@ -166,15 +328,16 @@ export function Lamp() {
         </mesh>
         <mesh position={[0, -0.09, 0]}>
           <sphereGeometry args={[0.045, 16, 12]} />
-          <meshBasicMaterial color="#fff1d6" toneMapped={false} />
+          <meshBasicMaterial ref={bulb} color={reducedMotion ? "#fff1d6" : "#3a2c1c"} toneMapped={false} />
         </mesh>
       </group>
       <primitive object={target} position={aim.toArray()} />
       <spotLight
+        ref={light}
         position={new THREE.Vector3(...head).addScaledVector(dir, 0.08)}
         target={target}
         color="#ffd29a"
-        intensity={9}
+        intensity={reducedMotion ? LAMP_INTENSITY : 0}
         distance={6}
         angle={0.95}
         penumbra={0.65}

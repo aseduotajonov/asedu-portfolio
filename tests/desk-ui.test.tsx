@@ -8,8 +8,8 @@ import { ui } from "@/content/ui";
 
 // WebGL does not exist in jsdom: stand the scene in with a stub that shows what it was given.
 vi.mock("@/components/desk/DeskScene", () => ({
-  default: (props: { focused: string | null; onPick: (id: string) => void }) => (
-    <div data-testid="scene" data-focused={props.focused ?? ""}>
+  default: (props: { onPick: (id: string) => void }) => (
+    <div data-testid="scene">
       <button type="button" onClick={() => props.onPick("reja")}>pick reja in 3D</button>
     </div>
   ),
@@ -27,11 +27,11 @@ describe("Desk", () => {
 
   test("starts with nothing focused and no panel", async () => {
     render(<Desk />);
-    expect(await screen.findByTestId("scene")).toHaveAttribute("data-focused", "");
+    expect(await screen.findByTestId("scene")).toBeInTheDocument();
     expect(screen.queryByRole("region")).not.toBeInTheDocument();
   });
 
-  test("choosing a project opens its panel with the drawing and tells the scene", async () => {
+  test("choosing a project opens its panel with the drawing", async () => {
     const user = userEvent.setup();
     render(<Desk />);
     await user.click(itemButton("PrepNova"));
@@ -40,7 +40,6 @@ describe("Desk", () => {
     expect(within(panel).getByRole("img", { name: `${ui.drawingOf} PrepNova` })).toBeInTheDocument();
     expect(within(panel).getByRole("link", { name: ui.liveSite })).toHaveAttribute("href", "https://prepnova.uz");
     expect(itemButton("PrepNova")).toHaveAttribute("aria-pressed", "true");
-    expect(await screen.findByTestId("scene")).toHaveAttribute("data-focused", "prepnova");
   });
 
   test("picking an object in the scene opens the same panel", async () => {

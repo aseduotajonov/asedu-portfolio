@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
 import { deskItems, stepItem } from "@/lib/desk";
+import { tourStops } from "@/lib/tour";
 import { useMedia } from "@/lib/useMedia";
 import DeskPanel from "./DeskPanel";
 
@@ -15,12 +16,15 @@ const DeskScene = dynamic(() => import("./DeskScene"), {
 });
 
 const ITEMS = deskItems(projects);
+const STOPS = tourStops(ITEMS);
 
 export default function Desk() {
   const [focused, setFocused] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const narrow = useMedia("(max-width: 767px)");
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
+  // Task 3 replaces this page with the scroll tour, which writes the progress; until then it stays at the intro.
+  const progress = useRef(0);
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const item = ITEMS.find((i) => i.id === focused) ?? null;
 
@@ -54,7 +58,8 @@ export default function Desk() {
       <div className="desk-canvas">
         <DeskScene
           items={ITEMS}
-          focused={focused}
+          stops={STOPS}
+          progress={progress}
           hovered={hovered}
           onPick={setFocused}
           onHover={setHovered}
