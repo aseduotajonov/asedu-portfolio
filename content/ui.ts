@@ -28,6 +28,7 @@ export const ui = {
   projects: "Projects",
   problem: "Problem",
   built: "What I built",
+  highlights: "What it does",
   stack: "Built with",
   screenshots: "Screenshots on GitHub",
   services: "I also take on",

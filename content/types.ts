@@ -14,6 +14,8 @@ export interface Project {
   repoUrl?: string;
   problem: string;
   built: string;
+  /** Concrete things it does, from the project's own docs. */
+  highlights: string[];
   stack: string[];
   parts: Part[];
   screens: string[];

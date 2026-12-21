@@ -105,6 +105,14 @@ export function ProjectSheet({ slug }: { slug: string }) {
         {p.built}
       </p>
       <div>
+        <h3 className="card-subtitle">{ui.highlights}</h3>
+        <ul className="card-list">
+          {p.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
         <h3 className="card-subtitle">{ui.stack}</h3>
         <ul className="chips chips-small">
           {p.stack.map((s) => (

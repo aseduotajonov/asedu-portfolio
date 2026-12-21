@@ -718,6 +718,17 @@ body {
   height: 2px;
   background: var(--stamp);
 }
+.card-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1rem;
+  list-style: square;
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+.card-list li::marker {
+  color: var(--stamp);
+}
 .card-block {
   padding-top: 0.85rem;
   border-top: 1px dashed color-mix(in srgb, var(--ink) 40%, transparent);

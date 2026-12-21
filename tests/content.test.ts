@@ -28,6 +28,8 @@ describe("projects", () => {
     for (const p of projects) {
       expect(p.problem.trim()).not.toBe("");
       expect(p.built.trim()).not.toBe("");
+      expect(p.highlights.length).toBeGreaterThanOrEqual(4);
+      for (const h of p.highlights) expect(h.trim()).not.toBe("");
       expect(p.stack.length).toBeGreaterThan(0);
       expect(p.parts.length).toBeGreaterThanOrEqual(3);
       for (const part of p.parts) expect(part.label.trim()).not.toBe("");

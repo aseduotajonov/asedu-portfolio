@@ -38,6 +38,11 @@ export default function ProjectCard({ project }: { project: Project }) {
           <span className="field-label">{ui.built}. </span>
           {project.built}
         </p>
+        <ul className="list-inside list-[square] space-y-1">
+          {project.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
         <p className="text-sm opacity-80">
           <span className="field-label">{ui.stack}: </span>
           {project.stack.join(", ")}
