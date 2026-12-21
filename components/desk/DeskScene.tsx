@@ -5,7 +5,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import * as THREE from "three";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
-import { OVERVIEW, framedView, type DeskItem, type View } from "@/lib/desk";
+import { OVERVIEW, type DeskItem, type View } from "@/lib/desk";
+import { OVERVIEW_NARROW, frameFor } from "@/lib/tour";
 import { Climber, JetBot } from "./mascots";
 import { DeskTable, Lamp, OBJECTS, Room } from "./objects";
 
@@ -20,11 +21,10 @@ export interface DeskSceneProps {
 }
 
 /** On a tall phone screen the doorway view steps back and widens so most of the desk fits. */
-const OVERVIEW_NARROW: View = { eye: [0, 3.3, 6.0], target: [0, 0.05, 0] };
 
 export default function DeskScene({ items, focused, hovered, onPick, onHover, narrow, reducedMotion }: DeskSceneProps) {
   const item = items.find((i) => i.id === focused) ?? null;
-  const view = item ? framedView(item.view, narrow) : narrow ? OVERVIEW_NARROW : OVERVIEW;
+  const view = item ? frameFor(item.view, "right", narrow) : narrow ? OVERVIEW_NARROW : OVERVIEW;
 
   return (
     <Canvas

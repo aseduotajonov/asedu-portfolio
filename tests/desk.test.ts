@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { projects } from "@/content/projects";
-import { OVERVIEW, deskItems, framedView, stepItem } from "@/lib/desk";
+import { OVERVIEW, deskItems, stepItem } from "@/lib/desk";
 
 const items = deskItems(projects);
 
@@ -40,30 +40,5 @@ describe("stepItem", () => {
   test("starts from the first or last item when nothing is focused", () => {
     expect(stepItem(items, null, 1)).toBe("prepnova");
     expect(stepItem(items, null, -1)).toBe("contact");
-  });
-});
-
-describe("framedView", () => {
-  const view = { eye: [0, 1, 2] as [number, number, number], target: [0, 0.5, 0] as [number, number, number] };
-
-  test("on wide screens shifts the camera right so the object clears the side panel", () => {
-    const v = framedView(view, false);
-    expect(v.eye[0]).toBeGreaterThan(0);
-    expect(v.target[0] - view.target[0]).toBeCloseTo(v.eye[0] - view.eye[0]);
-    expect(v.target[1]).toBe(0.5);
-  });
-
-  test("on phones steps back for the narrow screen and lowers the target so the object sits above the bottom sheet", () => {
-    const v = framedView(view, true);
-    const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-    expect(dist(v.eye, view.target)).toBeGreaterThan(dist(view.eye, view.target) * 1.4);
-    expect(v.eye[0]).toBe(view.eye[0]);
-    expect(v.target[1]).toBeLessThan(0.5);
-  });
-
-  test("does not mutate the input", () => {
-    framedView(view, false);
-    framedView(view, true);
-    expect(view).toEqual({ eye: [0, 1, 2], target: [0, 0.5, 0] });
   });
 });

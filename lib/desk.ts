@@ -50,25 +50,3 @@ export function stepItem(items: DeskItem[], current: string | null, dir: 1 | -1)
   if (i < 0) return dir === 1 ? items[0].id : items[items.length - 1].id;
   return items[(i + dir + items.length) % items.length].id;
 }
-
-/**
- * Adjust a close-up so the object stays visible next to the panel.
- * Wide screens: the panel covers the right side, so the camera slides right and the object lands left of centre.
- * Phones: the screen is narrow, so the camera steps back to fit the object's width; the panel is a bottom
- * sheet, so the camera also aims lower and the object rises into the top half.
- * Shifts scale with the viewing distance so the object moves by about the same share of the screen.
- */
-export function framedView(view: View, narrow: boolean): View {
-  const [ex, ey, ez] = view.eye;
-  const [tx, ty, tz] = view.target;
-  const dist = Math.hypot(ex - tx, ey - ty, ez - tz);
-  if (narrow) {
-    const back = 1.7;
-    return {
-      eye: [tx + (ex - tx) * back, ty + (ey - ty) * back, tz + (ez - tz) * back],
-      target: [tx, ty - 0.3 * dist, tz],
-    };
-  }
-  const shift = 0.24 * dist;
-  return { eye: [ex + shift, ey, ez], target: [tx + shift, ty, tz] };
-}
