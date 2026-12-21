@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:cv": "node scripts/build-cv.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -29,6 +30,8 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
+    "pdf-parse": "^2.4.5",
+    "playwright": "^1.66.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
