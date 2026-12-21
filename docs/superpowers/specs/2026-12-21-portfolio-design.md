@@ -71,3 +71,14 @@ Foydalanuvchi 3D yo'nalishlardan "aralash" variantni tanladi va "kitob shart ema
 - Kam harakat rejimi: kamera sakrab o'tadi, personajlar to'xtaydi. WebGL bo'lmasa yoki JS bo'lmasa: tugmalar qatori va panel ishlaydi, `/quick` havolasi ko'rinadi.
 - CSS kitob (varaqlash) olib tashlanadi; loyiha chizmalari (Sketch) panelda qoladi. `/quick` o'zgarmaydi.
 - Modellar tashqi fayl emas, oddiy shakllardan kodda quriladi (bepul, tashqi so'rov yo'q, tez yuklanadi). Shrift yoki HDRI CDN'dan yuklanmaydi.
+
+## O'zgarish 3 (2026-12-21): scroll sayohati
+Foydalanuvchi: "yangi dizayn qil", "sahifa surish bilan qilinadigan dizaynlar", "proyektlar, o'zim haqimda kam". Qaror:
+- Bosh sahifa = 3D tungi stol bo'ylab scroll sayohati. 3D sahna orqa fonda qotib turadi; sahifa boblardan iborat: kirish, 4 loyiha, men haqimda, aloqa. Surilganda kamera bobdan bobga silliq o'tadi, har bobda biroz to'xtab turadi.
+- Kirish: katta ism, rol, bir jumla, "pastga suring" ishorasi; sahifa ochilganda stol chirog'i yonadi (yagona katta animatsiya).
+- Har bob kartasi chizma qog'ozi uslubida, buyumning bo'sh tomonida (chap yoki o'ng): shtamp, muammo, nima qildim, texnologiyalar, havolalar, chizilib chiqadigan chizma (bob ko'ringanda).
+- "Men haqimda" bobi kengayadi: haqida, o'qitish, qanday ishlayman, xizmatlar + loyihalarda ishlatilgan texnologiyalar (loyihalar stack'idan yig'iladi) + loyihalar xronologiyasi (sana bo'yicha). Yangi shaxsiy faktlar to'qilmaydi; foydalanuvchi keyin qo'shadi.
+- O'ng chetda boblar ro'yxati (havolalar), faol bob belgilanadi; telefonda tepada ingichka progress chizig'i.
+- 3D buyumni bosish uning bobiga suradi. Klaviatura: oddiy scroll (PageDown, bo'sh joy), boblar havolalari.
+- JS yoki WebGL bo'lmasa: boblar oddiy sahifa bo'lib o'qiladi, chizmalar ko'rinadi.
+- Kam harakat rejimi: kamera eng yaqin bobga sakraydi, silliq scroll va animatsiyalar o'chadi.
