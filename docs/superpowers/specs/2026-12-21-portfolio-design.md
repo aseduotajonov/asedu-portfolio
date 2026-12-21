@@ -52,3 +52,12 @@ Aniq manzil nomi; CV sahifa shakli; kitob varaqlash kutubxonasi yoki o'zimizniki
 
 ## Ochiq (foydalanuvchidan keyin kerak)
 CV matni; PrepNova va Shaxmat skrinshotlari (3+2) va qisqa video (ixtiyoriy); Reja'ning yangi skrinshotlari; Reja yakuniy nomi; "Qanday ishlayman" matnini tasdiqlash.
+
+## O'zgarish (2026-12-21, birinchi versiyadan keyin)
+Foydalanuvchi: "g'ayrioddiy, kitobga o'xshasin degandim, bu hujjat bo'lib qolgan". Yangi qaror:
+- Bosh sahifa `/` = haqiqiy 3D kitob: stol ustida yopiq qattiq muqova, bosilsa muqova aylanib ochiladi; ikki sahifali yoyilmalar; varaq 3D aylanadi (soya, sahifa qalinligi, umurtqa soyasi).
+- Har loyiha yoyilmasi: chap sahifada loyiha chizmasi chizilib chiqadi (chiziqlar animatsiyasi), skrinshot bo'lsa "render chizig'i" o'tib haqiqiy rasmga aylanadi (Blue Frame g'oyasi); qismlar raqamli doirachalar bilan; o'ng sahifada matn va shtamp.
+- Tartib: muqova; mundarija (sahifa raqamlari bilan) + men haqimda; 4 loyiha yoyilmasi; aloqa; orqa muqova.
+- Hujjat ko'rinishi `/quick` ga ko'chadi, muqovada va mundarijada "Quick view" tugmasi (30 soniya sharti shu orqali). `/book` -> `/` ga yo'naltiriladi.
+- Telefonda: bitta sahifali kitob, varaq 3D aylanadi.
+- Ilhom: Folio Flow, MengTo sketchbook (varaqlash), Blue Frame (chizmadan render), Bruno Simon (birinchi soniyadagi tajriba).
