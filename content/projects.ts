@@ -111,7 +111,7 @@ export const projects: Project[] = [
       { id: "desktop", label: "Windows app (Compose Desktop)" },
       { id: "sync", label: "Sync and sign-in: Supabase" },
     ],
-    screens: ["/screens/reja/calendar.png"],
+    screens: ["/screens/reja/focus.png", "/screens/reja/focus-session.png", "/screens/reja/calendar.png"],
     date: "2026-12",
   },
 ];
