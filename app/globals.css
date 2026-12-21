@@ -281,3 +281,14 @@ body {
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
+
+/* CV: print as A4 */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  .cv-page a { color: inherit; text-decoration: none; }
+}
