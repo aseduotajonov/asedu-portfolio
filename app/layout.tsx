@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/content/site";
 
 const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["400", "500", "600"] });
 const barlowCondensed = Barlow_Condensed({
@@ -9,9 +10,19 @@ const barlowCondensed = Barlow_Condensed({
   weight: ["500", "600"],
 });
 
+const description =
+  "Asilbek Otajonov (Asedu) builds and ships real products: PrepNova, Shaxmat Polvon, Asha Market and Reja.";
+
 export const metadata: Metadata = {
-  title: "Asilbek Otajonov (Asedu), developer",
-  description: "Projects by Asilbek Otajonov: PrepNova, Shaxmat Polvon, Asha Market and Reja.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Asilbek Otajonov (Asedu), developer", template: "%s" },
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Asilbek Otajonov (Asedu), developer",
+    description,
+  },
 };
 
 /** Applies the saved theme before paint so there is no flash. */
