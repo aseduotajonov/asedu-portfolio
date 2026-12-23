@@ -68,7 +68,8 @@ describe.each(langs)('buildCv(%s)', (lang) => {
 
   test('keeps confirmed numbers', () => {
     expect(cv.projects[0].line).toMatch(/~15/);
-    expect(cv.projects[0].line).toMatch(/1100\+/);
+    expect(all(lang)).not.toMatch(/1100/);
+    expect(all(lang)).not.toMatch(/markaz\.prepnova\.uz/);
     expect(cv.projects[1].line).toMatch(/33/);
     expect(cv.projects[1].line).toMatch(/1281/);
   });

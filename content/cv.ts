@@ -62,10 +62,10 @@ const copy: Record<Lang, Copy> = {
       'I build and ship web, desktop and mobile products with AI as my coding partner. I decide what to build and why, and I learn from real users.',
     projects: {
       prepnova: {
-        line: 'IELTS platform with 1100+ Listening and Reading tests, AI Writing assessment and mock exams. Launched in December 2026, ~15 users so far.',
+        line: 'IELTS platform with Listening and Reading tests, AI Writing assessment and mock exams. Launched in December 2026, ~15 users so far.',
         bullets: [
           "Progress tracking, a mistakes notebook and vocabulary, plus an Ask AI helper.",
-          "A separate module lets learning centers run mock exams for their students (markaz.prepnova.uz).",
+          "A separate module lets learning centers run mock exams for their students; not yet online.",
           "Google sign-in, file storage, email and bot protection; deployed on Vercel. Source code is private.",
         ],
       },
@@ -112,10 +112,10 @@ const copy: Record<Lang, Copy> = {
       "Veb, kompyuter va mobil mahsulotlarni AI bilan birga yasayman va ishga tushiraman. Nimani va nima uchun qurishni o'zim hal qilaman, foydalanuvchilardan o'rganaman.",
     projects: {
       prepnova: {
-        line: "IELTS platformasi: 1100+ Listening va Reading test, Writing'ni AI baholashi va mock imtihonlar. 2026-yil dekabrda ishga tushgan, hozircha ~15 foydalanuvchi.",
+        line: "IELTS platformasi: Listening va Reading testlari, Writing'ni AI baholashi va mock imtihonlar. 2026-yil dekabrda ishga tushgan, hozircha ~15 foydalanuvchi.",
         bullets: [
           "Natijalar kuzatuvi, xatolar daftari va lug'at, shuningdek Ask AI yordamchisi.",
-          "Alohida modul o'quv markazlariga o'quvchilari uchun mock imtihon o'tkazish imkonini beradi (markaz.prepnova.uz).",
+          "Alohida modul o'quv markazlariga o'quvchilari uchun mock imtihon o'tkazish imkonini beradi; hali internetda ochilmagan.",
           "Google orqali kirish, fayllar saqlash, email va botlardan himoya; Vercel'da joylashgan. Kod yopiq.",
         ],
       },

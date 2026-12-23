@@ -7,6 +7,7 @@ import { ui } from "@/content/ui";
 import { deskItems } from "@/lib/desk";
 import { INTRO_ID, progressFromRanges, tourStops } from "@/lib/tour";
 import { useMedia } from "@/lib/useMedia";
+import DeskBoundary from "@/components/desk/DeskBoundary";
 import Chapter, { type ChapterKind } from "./Chapter";
 import { AboutSheet, ContactSheet, IntroSheet, ProjectSheet } from "./sheets";
 
@@ -105,16 +106,18 @@ export default function Tour() {
       <noscript dangerouslySetInnerHTML={{ __html: NO_JS_CSS }} />
 
       <div className="tour-canvas" aria-hidden="true">
-        <DeskScene
-          items={ITEMS}
-          stops={STOPS}
-          progress={progress}
-          hovered={hovered}
-          onPick={pick}
-          onHover={setHovered}
-          narrow={narrow}
-          reducedMotion={reducedMotion}
-        />
+        <DeskBoundary>
+          <DeskScene
+            items={ITEMS}
+            stops={STOPS}
+            progress={progress}
+            hovered={hovered}
+            onPick={pick}
+            onHover={setHovered}
+            narrow={narrow}
+            reducedMotion={reducedMotion}
+          />
+        </DeskBoundary>
       </div>
 
       <nav className="tour-rail" aria-label={ui.chapters}>
