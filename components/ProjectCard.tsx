@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { caseStudies, caseStudyPath } from "@/content/case-studies";
 import type { Project, Status } from "@/content/types";
 import { ui } from "@/content/ui";
 import { statusLabel } from "@/lib/status";
@@ -27,6 +29,11 @@ export default function ProjectCard({ project }: { project: Project }) {
           <a href={link} className="ink-link text-sm" target="_blank" rel="noreferrer">
             {project.url ? ui.liveSite : ui.screenshots}
           </a>
+        )}
+        {caseStudies[project.slug] && (
+          <Link href={caseStudyPath(project.slug)} className="ink-link text-sm">
+            Case study
+          </Link>
         )}
       </header>
       <div className="flex max-w-prose flex-col gap-3">
