@@ -32,7 +32,7 @@ export interface Profile {
   telegram: string;
   github: string;
   about: string;
-  teaching: string;
+  teaching?: string;
   howIWork: string;
   services: string[];
   interests: { name: string; why: string }[];

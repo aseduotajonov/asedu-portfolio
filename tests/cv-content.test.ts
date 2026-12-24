@@ -58,8 +58,8 @@ describe.each(langs)('buildCv(%s)', (lang) => {
     expect(cv.projects[2].url).toBe('https://github.com/aseduotajonov/asha-market-showcase');
   });
 
-  test('experience has exactly one entry', () => {
-    expect(cv.experience).toHaveLength(1);
+  test('experience is empty for now', () => {
+    expect(cv.experience).toEqual([]);
   });
 
   test('uses no relative dates that go stale in a PDF', () => {

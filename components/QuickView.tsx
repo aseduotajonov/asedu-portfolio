@@ -45,7 +45,7 @@ export default function QuickView() {
         <div aria-labelledby="about-title">
           <h2 id="about-title" className="section-title">{ui.about}</h2>
           <p className="mt-4 max-w-prose">{profile.about}</p>
-          <p className="mt-3 max-w-prose">{profile.teaching}</p>
+          {profile.teaching && <p className="mt-3 max-w-prose">{profile.teaching}</p>}
           <p className="mt-6 field-label">{ui.services}</p>
           <ul className="mt-2 list-inside list-[square]">
             {profile.services.map((s) => <li key={s}>{s}</li>)}

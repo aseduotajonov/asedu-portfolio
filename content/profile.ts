@@ -9,7 +9,6 @@ export const profile: Profile = {
   github: "https://github.com/aseduotajonov",
   about:
     "I build and ship real products for people in Uzbekistan: an IELTS platform, a chess trainer, a shop till and a planner. I started with front-end years ago and enjoy design in Figma and physics.",
-  teaching: "I have tutored maths at a technical school.",
   howIWork:
     "I decide what to build and why, and I own every product decision. I write code with AI to move fast, then I ship it, test it and learn from the people who use it.",
   services: [

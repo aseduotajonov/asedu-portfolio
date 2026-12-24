@@ -169,10 +169,12 @@ export function AboutSheet() {
       </header>
       <p className="card-lead">{profile.about}</p>
 
-      <div className="card-block">
-        <h3 className="card-subtitle">{ui.teachingLabel}</h3>
-        <p>{profile.teaching}</p>
-      </div>
+      {profile.teaching && (
+        <div className="card-block">
+          <h3 className="card-subtitle">{ui.teachingLabel}</h3>
+          <p>{profile.teaching}</p>
+        </div>
+      )}
       <div className="card-block">
         <h3 className="card-subtitle">{ui.howIWork}</h3>
         <p>{profile.howIWork}</p>
