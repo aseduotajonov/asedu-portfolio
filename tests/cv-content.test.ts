@@ -30,8 +30,8 @@ describe.each(langs)('buildCv(%s)', (lang) => {
     }
   });
 
-  test('education and languages each have one entry', () => {
-    expect(cv.education).toHaveLength(1);
+  test('education has university and front-end study, languages one entry', () => {
+    expect(cv.education).toHaveLength(2);
     expect(cv.languages).toHaveLength(1);
   });
 

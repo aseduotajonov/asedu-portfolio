@@ -100,7 +100,10 @@ const copy: Record<Lang, Copy> = {
       'I deploy, watch how real users use it and keep improving.',
     ],
     experience: [],
-    education: ['Tashkent State Transport University, Faculty of Logistics, Transport Systems Management.'],
+    education: [
+      'Tashkent State Transport University, Faculty of Logistics, Transport Systems Management.',
+      'Front-end development, 2023 to 2024: HTML, CSS, JavaScript, React, Tailwind CSS and Figma.',
+    ],
     languages: ['Uzbek (native), English (IELTS 6.0).'],
   },
   uz: {
@@ -151,7 +154,10 @@ const copy: Record<Lang, Copy> = {
       "Joylayman, foydalanuvchilar qanday foydalanishini kuzataman va yaxshilab boraman.",
     ],
     experience: [],
-    education: ["Toshkent davlat transport universiteti, Logistika fakulteti, Transport tizimlarini boshqarish yo'nalishi."],
+    education: [
+      "Toshkent davlat transport universiteti, Logistika fakulteti, Transport tizimlarini boshqarish yo'nalishi.",
+      "Front-end dasturlash, 2023-2024: HTML, CSS, JavaScript, React, Tailwind CSS va Figma.",
+    ],
     languages: ["O'zbek tili (ona tili), ingliz tili (IELTS 6.0)."],
   },
 };
