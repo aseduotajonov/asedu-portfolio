@@ -102,7 +102,7 @@ const copy: Record<Lang, Copy> = {
     experience: [],
     education: [
       'Tashkent State Transport University, Faculty of Logistics, Transport Systems Management.',
-      'Front-end development, 2023 to 2024: HTML, CSS, JavaScript, React, Tailwind CSS and Figma.',
+      'Front-end development course, 2023 to 2024: HTML, CSS, JavaScript, React, Tailwind CSS and Figma.',
     ],
     languages: ['Uzbek (native), English (IELTS 6.0).'],
   },
@@ -156,7 +156,7 @@ const copy: Record<Lang, Copy> = {
     experience: [],
     education: [
       "Toshkent davlat transport universiteti, Logistika fakulteti, Transport tizimlarini boshqarish yo'nalishi.",
-      "Front-end dasturlash, 2023-2024: HTML, CSS, JavaScript, React, Tailwind CSS va Figma.",
+      "Front-end dasturlash kursi, 2023-2024: HTML, CSS, JavaScript, React, Tailwind CSS va Figma.",
     ],
     languages: ["O'zbek tili (ona tili), ingliz tili (IELTS 6.0)."],
   },
