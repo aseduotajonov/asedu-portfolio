@@ -32,6 +32,8 @@ interface Copy {
   groups: string[];
   how: string[];
   experience: string[];
+  education: string[];
+  languages: string[];
 }
 
 // Technologies per project (language-neutral). Skills below may only use items listed here.
@@ -65,7 +67,6 @@ const copy: Record<Lang, Copy> = {
         line: 'IELTS platform with Listening and Reading tests, AI Writing assessment and mock exams. Launched in December 2026, ~15 users so far.',
         bullets: [
           "Progress tracking, a mistakes notebook and vocabulary, plus an Ask AI helper.",
-          "A separate module lets learning centers run mock exams for their students; not yet online.",
           "Google sign-in, file storage, email and bot protection; deployed on Vercel. Source code is private.",
         ],
       },
@@ -98,7 +99,9 @@ const copy: Record<Lang, Copy> = {
       'I write code together with AI, which lets me move fast and ship real products.',
       'I deploy, watch how real users use it and keep improving.',
     ],
-    experience: ['Taught mathematics at a learning centre.'],
+    experience: ['Tutored 2 to 3 students in mathematics at a technical school for about 2 months.'],
+    education: ['Tashkent State Transport University, Faculty of Logistics, Transport Systems Management.'],
+    languages: ['Uzbek (native), English (IELTS 6.0).'],
   },
   uz: {
     labels: {
@@ -115,7 +118,6 @@ const copy: Record<Lang, Copy> = {
         line: "IELTS platformasi: Listening va Reading testlari, Writing'ni AI baholashi va mock imtihonlar. 2026-yil dekabrda ishga tushgan, hozircha ~15 foydalanuvchi.",
         bullets: [
           "Natijalar kuzatuvi, xatolar daftari va lug'at, shuningdek Ask AI yordamchisi.",
-          "Alohida modul o'quv markazlariga o'quvchilari uchun mock imtihon o'tkazish imkonini beradi; hali internetda ochilmagan.",
           "Google orqali kirish, fayllar saqlash, email va botlardan himoya; Vercel'da joylashgan. Kod yopiq.",
         ],
       },
@@ -148,7 +150,9 @@ const copy: Record<Lang, Copy> = {
       "Kodni AI bilan birga yozaman, shuning uchun tez ishlayman va haqiqiy mahsulotlarni ishga tushiraman.",
       "Joylayman, foydalanuvchilar qanday foydalanishini kuzataman va yaxshilab boraman.",
     ],
-    experience: ["O'quv markazida matematikadan dars bergan."],
+    experience: ["Texnikumda 2 oy davomida 2-3 o'quvchiga matematikadan dars bergan."],
+    education: ["Toshkent davlat transport universiteti, Logistika fakulteti, Transport tizimlarini boshqarish yo'nalishi."],
+    languages: ["O'zbek tili (ona tili), ingliz tili (IELTS 6.0)."],
   },
 };
 
@@ -177,7 +181,7 @@ export function buildCv(lang: Lang): CvData {
     skills: skillItems.map((items, i) => ({ label: c.groups[i], items })),
     how: c.how,
     experience: c.experience,
-    education: [],
-    languages: [],
+    education: c.education,
+    languages: c.languages,
   };
 }

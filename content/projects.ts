@@ -9,12 +9,11 @@ export const projects: Project[] = [
     problem:
       "IELTS students in Uzbekistan practise with scattered PDFs and get no quick feedback on their writing.",
     built:
-      "A full IELTS practice platform: Listening and Reading tests, AI scoring for Writing, an Ask AI helper, mock exams, progress tracking, a mistakes notebook and a vocabulary list. A separate centers module, not yet online, lets learning centers run mock exams and grade them.",
+      "A full IELTS practice platform: Listening and Reading tests, AI scoring for Writing, an Ask AI helper, mock exams, progress tracking, a mistakes notebook and a vocabulary list.",
     highlights: [
       "Listening and Reading tests, with timed mock exams that follow the real IELTS format.",
       "Writing is scored by AI against the exam criteria, with feedback the student can act on.",
       "A mistakes notebook, a vocabulary list and progress tracking bring students back to what they got wrong.",
-      "PrepNova Centers (not yet online): students join a learning centre with a code and sit Listening, Reading and Writing; teachers grade Writing and export results as CSV; an admin creates centres, teachers and join codes.",
       "Sign-in with Google, Telegram bot and email notices, bot protection on forms, files stored on Cloudflare R2.",
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Prisma", "PostgreSQL (Neon)", "NextAuth (Google)",

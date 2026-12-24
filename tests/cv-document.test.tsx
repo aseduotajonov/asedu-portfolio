@@ -16,11 +16,11 @@ test('en CV shows name, four projects and three contact links', () => {
   expect(screen.getByRole('link', { name: 'github.com/aseduotajonov' })).toHaveAttribute('href', 'https://github.com/aseduotajonov');
 });
 
-test('empty education and languages render no heading and no placeholder text', () => {
+test('education and languages render their headings and no placeholder text', () => {
   const { container } = render(<CvDocument lang="en" />);
   const labels = buildCv('en').labels;
-  expect(screen.queryByRole('heading', { name: labels.education })).toBeNull();
-  expect(screen.queryByRole('heading', { name: labels.languages })).toBeNull();
+  expect(screen.getByRole('heading', { name: labels.education })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: labels.languages })).toBeInTheDocument();
   expect(container.textContent).not.toMatch(/TODO|placeholder/i);
 });
 

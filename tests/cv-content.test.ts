@@ -30,9 +30,9 @@ describe.each(langs)('buildCv(%s)', (lang) => {
     }
   });
 
-  test('education and languages are empty while no data was supplied', () => {
-    expect(cv.education).toEqual([]);
-    expect(cv.languages).toEqual([]);
+  test('education and languages each have one entry', () => {
+    expect(cv.education).toHaveLength(1);
+    expect(cv.languages).toHaveLength(1);
   });
 
   test('each project has a few bullets and a tech list', () => {
@@ -69,7 +69,7 @@ describe.each(langs)('buildCv(%s)', (lang) => {
   test('keeps confirmed numbers', () => {
     expect(cv.projects[0].line).toMatch(/~15/);
     expect(all(lang)).not.toMatch(/1100/);
-    expect(all(lang)).not.toMatch(/markaz\.prepnova\.uz/);
+    expect(all(lang)).not.toMatch(/markaz|learning cent/i);
     expect(cv.projects[1].line).toMatch(/33/);
     expect(cv.projects[1].line).toMatch(/1281/);
   });

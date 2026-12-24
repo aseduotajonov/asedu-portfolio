@@ -38,7 +38,7 @@ export const prepnova: CaseStudy = {
       bullets: [
         {
           lead: "Product",
-          text: "what ships and what is held back, such as pausing Speaking, making every practice test free, and moving the learning-centre exam mode to a separate site.",
+          text: "what ships and what is held back, such as pausing Speaking and making every practice test free.",
         },
         {
           lead: "Production",
@@ -110,11 +110,6 @@ export const prepnova: CaseStudy = {
             "Speaking switched off",
             "Ship Speaking with paid speech-to-text",
             "Paused while AI scoring costs are reviewed; it returns when there is budget for it.",
-          ],
-          [
-            "Learning-centre exam mode moved to its own site",
-            "Keep it inside PrepNova",
-            "Built on 15 to 17 December, then moved out on 18 December so ordinary learners don't open the exam mode by accident or confuse it with the main site.",
           ],
         ],
       },
